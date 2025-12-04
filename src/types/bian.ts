@@ -29,3 +29,41 @@ export interface BIANServiceDomain {
   relatedDomainIds: string[];
 }
 
+export interface APIEndpoint {
+  id: string;
+  serviceName: string;
+  path: string;
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+  summary: string;
+  description: string;
+  requestSchema?: Record<string, any>;
+  responseSchema?: Record<string, any>;
+  parameters?: string[];
+  tags: string[];
+  securityPolicy: 'OAuth2' | 'mTLS' | 'API Key' | 'None';
+  ownerTeam: string;
+  version: string;
+}
+
+export interface ApiMappingResult {
+  apiId: string;
+  apiPath: string;
+  apiMethod: string;
+  targetBianDomainId: string;
+  targetBianDomainName: string;
+  targetOperationId: string;
+  targetOperationName: string;
+  confidenceScore: number; // 0 to 100
+  evidence: {
+    terminologyMatch: boolean;
+    schemaMatch: boolean;
+    behaviorMatch: boolean;
+    businessObjectMatch: boolean;
+    matchedKeywords: string[];
+    reasons: string[];
+  };
+  warnings: string[];
+  status: 'VERIFIED' | 'CANDIDATE' | 'NEEDS_REVIEW' | 'UNMAPPED';
+  iso20022Message?: string;
+}
+
