@@ -13,3 +13,19 @@ export interface BIANServiceOperation {
   description: string;
   behaviorQualifier?: string;
 }
+
+export interface BIANServiceDomain {
+  id: string;
+  code: string;
+  name: string;
+  businessCapability: string;
+  assetType: BIANDomainAssetType;
+  controlRecord: string;
+  functionalPattern: 'Fulfill' | 'Process' | 'Authorize' | 'Register' | 'Evaluate' | 'Agree';
+  description: string;
+  businessObjects: string[];
+  operations: BIANServiceOperation[];
+  iso20022Mappings: string[];
+  relatedDomainIds: string[];
+}
+
