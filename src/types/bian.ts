@@ -67,3 +67,31 @@ export interface ApiMappingResult {
   iso20022Message?: string;
 }
 
+export type ArchitectureNodeType = 
+  | 'API'
+  | 'BIAN_DOMAIN'
+  | 'MICROSERVICE'
+  | 'DATABASE'
+  | 'KAFKA_TOPIC'
+  | 'LEGACY_SYSTEM'
+  | 'ISO_MESSAGE';
+
+export interface ArchitectureNodeData {
+  label: string;
+  nodeType: ArchitectureNodeType;
+  bianDomain?: string;
+  technology?: string;
+  owner?: string;
+  version?: string;
+  piiData?: boolean;
+  status?: 'HEALTHY' | 'WARNING' | 'CRITICAL';
+  details?: Record<string, any>;
+}
+
+export interface ArchitectureEdgeData {
+  label?: string;
+  syncType: 'REST_SYNC' | 'KAFKA_ASYNC' | 'DB_DIRECT' | 'ISO_MSG';
+  latencyMs?: number;
+  encrypted?: boolean;
+}
+
