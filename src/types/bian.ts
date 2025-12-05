@@ -95,3 +95,26 @@ export interface ArchitectureEdgeData {
   encrypted?: boolean;
 }
 
+export interface EventTopic {
+  id: string;
+  topicName: string;
+  bianDomainId: string;
+  producerService: string;
+  consumerServices: string[];
+  schemaType: 'Avro' | 'JSON Schema' | 'Protobuf';
+  partitions: number;
+  encrypted: boolean;
+  containsPII: boolean;
+  description: string;
+}
+
+export interface Iso20022Crosswalk {
+  messageId: string; // e.g. pain.001.001.11
+  name: string;
+  category: 'Payments' | 'Cash Management' | 'Securities' | 'Trade';
+  bianServiceDomain: string;
+  bianOperation: string;
+  isoBusinessArea: string;
+  commonFields: string[];
+}
+
