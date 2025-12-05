@@ -118,3 +118,34 @@ export interface Iso20022Crosswalk {
   commonFields: string[];
 }
 
+export interface ArchitectureValidationRule {
+  id: string;
+  code: string;
+  severity: 'CRITICAL' | 'WARNING' | 'INFO';
+  title: string;
+  description: string;
+  category: 'BIAN_ALIGNMENT' | 'SECURITY' | 'DATA_OWNERSHIP' | 'CYCLIC_DEPENDENCY' | 'EVENT_CONSISTENCY';
+}
+
+export interface ValidationIssue {
+  ruleId: string;
+  ruleCode: string;
+  severity: 'CRITICAL' | 'WARNING' | 'INFO';
+  message: string;
+  sourceNodeId: string;
+  targetNodeId?: string;
+  recommendation: string;
+}
+
+export interface GapAnalysisItem {
+  bianDomainId: string;
+  domainName: string;
+  assetType: BIANDomainAssetType;
+  businessCapability: string;
+  coverageStatus: 'MAPPED' | 'PARTIAL' | 'UNMAPPED';
+  mappedApiCount: number;
+  riskLevel: 'HIGH' | 'MEDIUM' | 'LOW' | 'NONE';
+  missingOperations: string[];
+  recommendedAction: string;
+}
+
