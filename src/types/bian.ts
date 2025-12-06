@@ -149,3 +149,13 @@ export interface GapAnalysisItem {
   recommendedAction: string;
 }
 
+export interface TargetArchitecturePlan {
+  projectName: string;
+  businessObjective: string;
+  requiredBianDomains: string[];
+  requiredApis: { path: string; method: string; bianDomain: string; operation: string }[];
+  eventBrokerTopics: { topic: string; producer: string; consumer: string }[];
+  isoMessages: string[];
+  modernizationSteps: string[];
+  securityBlueprint: string[];
+}
