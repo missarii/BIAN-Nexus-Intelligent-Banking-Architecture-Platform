@@ -282,3 +282,51 @@ export const KAFKA_EVENT_TOPICS: EventTopic[] = [
   }
 ];
 
+export const ISO_20022_CROSSWALKS: Iso20022Crosswalk[] = [
+  {
+    messageId: 'pain.001.001.11',
+    name: 'Customer Credit Transfer Initiation',
+    category: 'Payments',
+    bianServiceDomain: 'Payment Order',
+    bianOperation: 'Initiate Payment Order',
+    isoBusinessArea: 'Payments Initiation (pain)',
+    commonFields: ['GrpHdr/MsgId', 'PmtInf/Dbtr/Nm', 'PmtInf/DbtrAcct/Id/IBAN', 'CdtTrfTxInf/Amt']
+  },
+  {
+    messageId: 'pacs.008.001.10',
+    name: 'FI to FI Customer Credit Transfer',
+    category: 'Payments',
+    bianServiceDomain: 'Financial Gateway',
+    bianOperation: 'Transmit Outbound Clearing Message',
+    isoBusinessArea: 'Payments Clearing & Settlement (pacs)',
+    commonFields: ['GrpHdr/SttlmInf', 'CdtTrfTxInf/IntrBkSttlmAmt', 'CdtTrfTxInf/InstgAgt', 'CdtTrfTxInf/InstdAgt']
+  },
+  {
+    messageId: 'camt.053.001.10',
+    name: 'Bank to Customer Account Statement',
+    category: 'Cash Management',
+    bianServiceDomain: 'Current Account',
+    bianOperation: 'Execute Account Postings',
+    isoBusinessArea: 'Cash Management (camt)',
+    commonFields: ['Stmt/Acct/Id/IBAN', 'Stmt/Bal/Amt', 'Stmt/Ntry/Amt', 'Stmt/Ntry/BkTxCd']
+  },
+  {
+    messageId: 'camt.052.001.10',
+    name: 'Bank to Customer Account Report',
+    category: 'Cash Management',
+    bianServiceDomain: 'Current Account',
+    bianOperation: 'Retrieve Account Balance',
+    isoBusinessArea: 'Cash Management (camt)',
+    commonFields: ['Rpt/Acct/Id', 'Rpt/Bal/CreditDebitInd']
+  },
+  {
+    messageId: 'pacs.002.001.12',
+    name: 'Payment Status Report',
+    category: 'Payments',
+    bianServiceDomain: 'Payment Order',
+    bianOperation: 'Retrieve Payment Order Status',
+    isoBusinessArea: 'Payments Clearing & Settlement (pacs)',
+    commonFields: ['OrgnlGrpInfAndSts/OrgnlMsgId', 'TxInfAndSts/TxSts']
+  }
+];
+
