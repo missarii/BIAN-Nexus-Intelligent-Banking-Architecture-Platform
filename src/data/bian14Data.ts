@@ -243,3 +243,42 @@ export const SAMPLE_INTERNAL_APIS: APIEndpoint[] = [
   }
 ];
 
+export const KAFKA_EVENT_TOPICS: EventTopic[] = [
+  {
+    id: 'topic-01',
+    topicName: 'payment.order.initiated.v1',
+    bianDomainId: 'sd-payment-order',
+    producerService: 'payment-service',
+    consumerServices: ['risk-fraud-service', 'account-service', 'notification-service'],
+    schemaType: 'Avro',
+    partitions: 12,
+    encrypted: true,
+    containsPII: true,
+    description: 'Emitted when a user initiates a new payment order. Triggers fraud check & balance reservation.'
+  },
+  {
+    id: 'topic-02',
+    topicName: 'account.ledger.posted.v1',
+    bianDomainId: 'sd-current-account',
+    producerService: 'account-service',
+    consumerServices: ['regulatory-reporting-service', 'analytics-platform'],
+    schemaType: 'Avro',
+    partitions: 8,
+    encrypted: true,
+    containsPII: false,
+    description: 'Emitted upon successful debit/credit posting to current account balance ledger.'
+  },
+  {
+    id: 'topic-03',
+    topicName: 'customer.profile.updated.raw',
+    bianDomainId: 'sd-customer-profile',
+    producerService: 'customer-service',
+    consumerServices: ['marketing-service', 'crm-sync'],
+    schemaType: 'JSON Schema',
+    partitions: 4,
+    encrypted: false,
+    containsPII: true,
+    description: 'Raw customer profile changes including SSN and unhashed address details emitted over plain Kafka.'
+  }
+];
+
