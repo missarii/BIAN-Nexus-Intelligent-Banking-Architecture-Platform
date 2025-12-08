@@ -113,3 +113,37 @@ export const BIAN_14_DOMAINS: BIANServiceDomain[] = [
     iso20022Mappings: ['auth.016.001.02 (Transaction Report)'],
     relatedDomainIds: ['sd-payment-order', 'sd-current-account']
   },
+  {
+    id: 'sd-customer-agreement',
+    code: 'CA-07',
+    name: 'Customer Agreement',
+    businessCapability: 'Contract & Legal Relationship',
+    assetType: 'Customer Relationship',
+    controlRecord: 'Master Service Contract',
+    functionalPattern: 'Agree',
+    description: 'Manages terms, conditions, signature authorizations, and service level agreements for banking clients.',
+    businessObjects: ['Service Agreement', 'Terms & Conditions', 'Power of Attorney'],
+    operations: [
+      { id: 'op-ca-agree-01', name: 'Retrieve Active Agreements', actionType: 'Retrieve', description: 'Fetches signed customer terms and mandate limits.' }
+    ],
+    iso20022Mappings: ['pain.009.001.07 (Mandate Initiation)'],
+    relatedDomainIds: ['sd-customer-profile']
+  },
+  {
+    id: 'sd-credit-facility',
+    code: 'CF-08',
+    name: 'Credit Facility',
+    businessCapability: 'Lending & Credit Underwriting',
+    assetType: 'Loans & Deposits',
+    controlRecord: 'Credit Line Agreement',
+    functionalPattern: 'Authorize',
+    description: 'Underwrites, authorizes, and monitors revolving credit facilities, commercial loans, and collateral limits.',
+    businessObjects: ['Credit Line', 'Underwriting Scorecard', 'Collateral Vault'],
+    operations: [
+      { id: 'op-cf-01', name: 'Authorize Credit Drawdown', actionType: 'Authorize', description: 'Authorizes credit facility disbursement.' }
+    ],
+    iso20022Mappings: [],
+    relatedDomainIds: ['sd-current-account']
+  }
+];
+
