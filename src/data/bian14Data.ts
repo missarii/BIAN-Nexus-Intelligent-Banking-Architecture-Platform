@@ -147,3 +147,99 @@ export const BIAN_14_DOMAINS: BIANServiceDomain[] = [
   }
 ];
 
+export const SAMPLE_INTERNAL_APIS: APIEndpoint[] = [
+  {
+    id: 'api-01',
+    serviceName: 'payment-service',
+    path: '/api/v1/payments/instant-transfer',
+    method: 'POST',
+    summary: 'Submit instant payment order',
+    description: 'Initiates immediate money transfer between debtor and creditor accounts with real-time settlement.',
+    requestSchema: {
+      debtorIban: 'string',
+      creditorIban: 'string',
+      amount: 'number',
+      currency: 'EUR',
+      remittanceInfo: 'string'
+    },
+    responseSchema: {
+      transactionRef: 'string',
+      status: 'INITIATED',
+      timestamp: 'isoDate'
+    },
+    parameters: ['X-Idempotency-Key'],
+    tags: ['Payments', 'Transfer'],
+    securityPolicy: 'OAuth2',
+    ownerTeam: 'Payments Squad',
+    version: '2.4.0'
+  },
+  {
+    id: 'api-02',
+    serviceName: 'account-service',
+    path: '/api/v2/accounts/{accountId}/balance',
+    method: 'GET',
+    summary: 'Get account available & ledger balance',
+    description: 'Returns real-time account balances, credit limits, and accrued interest for checking and savings accounts.',
+    parameters: ['accountId', 'currency'],
+    tags: ['Accounts', 'Balances'],
+    securityPolicy: 'OAuth2',
+    ownerTeam: 'Core Banking Team',
+    version: '2.1.0'
+  },
+  {
+    id: 'api-03',
+    serviceName: 'customer-service',
+    path: '/api/v1/customers/{customerId}/profile',
+    method: 'GET',
+    summary: 'Retrieve customer master profile',
+    description: 'Returns identity, contact information, risk score, and KYC status for specified party ID.',
+    parameters: ['customerId'],
+    tags: ['Customers', 'Party'],
+    securityPolicy: 'OAuth2',
+    ownerTeam: 'Customer Domain Team',
+    version: '1.8.0'
+  },
+  {
+    id: 'api-04',
+    serviceName: 'risk-fraud-service',
+    path: '/api/v1/fraud/assess-transaction',
+    method: 'POST',
+    summary: 'Screen transaction for fraud risk',
+    description: 'Executes real-time machine learning fraud rules on payment payload before dispatching to clearing rail.',
+    requestSchema: {
+      paymentId: 'string',
+      amount: 'number',
+      ipAddress: 'string',
+      deviceFingerprint: 'string'
+    },
+    tags: ['Fraud', 'Risk'],
+    securityPolicy: 'mTLS',
+    ownerTeam: 'Financial Crime Tech',
+    version: '3.0.1'
+  },
+  {
+    id: 'api-05',
+    serviceName: 'clearing-gateway-service',
+    path: '/api/v1/gateway/swift/outbound',
+    method: 'POST',
+    summary: 'Dispatch SWIFT pacs.008 message',
+    description: 'Formats payment order as pacs.008 ISO 20022 XML packet and dispatches over SWIFT Alliance Access network.',
+    tags: ['Clearing', 'SWIFT', 'ISO20022'],
+    securityPolicy: 'mTLS',
+    ownerTeam: 'Interbank Rails Team',
+    version: '1.2.0'
+  },
+  {
+    id: 'api-06',
+    serviceName: 'account-posting-service',
+    path: '/api/v1/accounts/entries/post',
+    method: 'POST',
+    summary: 'Directly post double-entry ledger posting',
+    description: 'Bypasses current account service interface and performs raw database insert into core account ledger tables.',
+    tags: ['Legacy', 'Postings'],
+    securityPolicy: 'None',
+    ownerTeam: 'Legacy Mainframe Squad',
+    version: '0.9.5-legacy'
+  }
+];
+
