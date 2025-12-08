@@ -63,3 +63,53 @@ export const BIAN_14_DOMAINS: BIANServiceDomain[] = [
     iso20022Mappings: ['head.001.001.03 (Header Party Reference)'],
     relatedDomainIds: ['sd-customer-agreement', 'sd-current-account']
   },
+  {
+    id: 'sd-fraud-management',
+    code: 'FM-04',
+    name: 'Fraud Evaluation',
+    businessCapability: 'Financial Crime & Fraud Defense',
+    assetType: 'Treasury & Risk',
+    controlRecord: 'Fraud Assessment Incident',
+    functionalPattern: 'Evaluate',
+    description: 'Evaluates transactional patterns and payment instructions against real-time fraud rules and ML models.',
+    businessObjects: ['Fraud Alert', 'Risk Assessment Result', 'Rule Evaluation Context'],
+    operations: [
+      { id: 'op-fm-01', name: 'Evaluate Transaction Risk', actionType: 'Evaluate', description: 'Scores transaction for anomaly or illicit activity.' },
+      { id: 'op-fm-02', name: 'Control Suspected Block', actionType: 'Control', description: 'Freezes suspicious account or holds transaction.' }
+    ],
+    iso20022Mappings: ['camt.029.001.11 (Resolution of Investigation)'],
+    relatedDomainIds: ['sd-payment-order', 'sd-current-account']
+  },
+  {
+    id: 'sd-financial-gateway',
+    code: 'FG-05',
+    name: 'Financial Gateway',
+    businessCapability: 'Interbank Clearing & Network Gateway',
+    assetType: 'Payment & Clearing',
+    controlRecord: 'Gateway Outbound Session',
+    functionalPattern: 'Process',
+    description: 'Interfaces with external clearing networks such as SWIFT, FedNow, STEP2, and TARGET2.',
+    businessObjects: ['Clearing Message Package', 'Network Session', 'Ack/Nack Token'],
+    operations: [
+      { id: 'op-fg-01', name: 'Transmit Outbound Clearing Message', actionType: 'Execute', description: 'Formats and dispatches SWIFT/ISO message packet.' },
+      { id: 'op-fg-02', name: 'Retrieve Clearing Acknowledgement', actionType: 'Retrieve', description: 'Checks network delivery status.' }
+    ],
+    iso20022Mappings: ['pacs.008.001.10', 'pacs.002.001.12 (Payment Status Report)'],
+    relatedDomainIds: ['sd-payment-order']
+  },
+  {
+    id: 'sd-regulatory-reporting',
+    code: 'RR-06',
+    name: 'Regulatory Reporting',
+    businessCapability: 'Compliance & Audit Reporting',
+    assetType: 'Treasury & Risk',
+    controlRecord: 'Regulatory Compliance File',
+    functionalPattern: 'Register',
+    description: 'Aggregates transaction ledgers and customer filings for central bank and anti-money laundering submission.',
+    businessObjects: ['Compliance Filing', 'AML Log', 'Regulatory Schedule'],
+    operations: [
+      { id: 'op-rr-01', name: 'Generate AML Report', actionType: 'Execute', description: 'Compiles large cash & suspicious transaction reports.' }
+    ],
+    iso20022Mappings: ['auth.016.001.02 (Transaction Report)'],
+    relatedDomainIds: ['sd-payment-order', 'sd-current-account']
+  },
