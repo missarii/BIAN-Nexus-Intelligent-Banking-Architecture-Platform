@@ -330,3 +330,45 @@ export const ISO_20022_CROSSWALKS: Iso20022Crosswalk[] = [
   }
 ];
 
+export const VALIDATION_RULES: ArchitectureValidationRule[] = [
+  {
+    id: 'rule-01',
+    code: 'ARCH-BIAN-01',
+    severity: 'CRITICAL',
+    title: 'Unmapped Enterprise API Endpoint',
+    description: 'Every exposed business API must be mapped to an authorized BIAN Service Domain to ensure domain-driven boundary compliance.',
+    category: 'BIAN_ALIGNMENT'
+  },
+  {
+    id: 'rule-02',
+    code: 'ARCH-SEC-01',
+    severity: 'CRITICAL',
+    title: 'PII Exposure on Unencrypted Event Topic',
+    description: 'Kafka topics conveying personally identifiable customer information (PII) must enforce TLS encryption & schema payload encryption.',
+    category: 'SECURITY'
+  },
+  {
+    id: 'rule-03',
+    code: 'ARCH-DATA-01',
+    severity: 'CRITICAL',
+    title: 'Direct Cross-Domain Database Access',
+    description: 'Microservices must not directly access or write to database tables owned by another BIAN Service Domain; access must go via API or domain events.',
+    category: 'DATA_OWNERSHIP'
+  },
+  {
+    id: 'rule-04',
+    code: 'ARCH-DEP-01',
+    severity: 'WARNING',
+    title: 'Synchronous Dependency Chain Exceeds Threshold',
+    description: 'Synchronous REST request chains exceeding 3 hops introduce cascading degradation latency risk; convert to async Kafka events.',
+    category: 'CYCLIC_DEPENDENCY'
+  },
+  {
+    id: 'rule-05',
+    code: 'ARCH-SEC-02',
+    severity: 'WARNING',
+    title: 'Missing Authentication Policy on Internal API',
+    description: 'Internal APIs with legacy security setting "None" violate Zero Trust architecture requirements.',
+    category: 'SECURITY'
+  }
+];
