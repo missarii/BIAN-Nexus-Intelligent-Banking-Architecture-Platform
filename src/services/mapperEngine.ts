@@ -61,3 +61,46 @@ export function analyzeAndMapApi(
       }
     }
 
+    // Signal 3: Behavior / Method alignment (20 pts max)
+    let selectedOp = domain.operations[0];
+    for (const op of domain.operations) {
+      if (
+        (api.method === 'POST' && (op.actionType === 'Initiate' || op.actionType === 'Execute')) ||
+        (api.method === 'GET' && (op.actionType === 'Retrieve' || op.actionType === 'Evaluate')) ||
+        (api.method === 'PUT' && op.actionType === 'Update') ||
+        (api.method === 'DELETE' && op.actionType === 'Control')
+      ) {
+        score += 10;
+        behaviorMatch = true;
+        selectedOp = op;
+        currentReasons.push(`HTTP Method ${api.method} aligns with BIAN Action Type "${op.actionType}" (${op.name})`);
+        break;
+      }
+    }
+
+    // Signal 4: Tags & Service Name Context (20 pts max)
+    for (const tag of api.tags) {
+      if (domain.name.toLowerCase().includes(tag.toLowerCase()) || domain.businessCapability.toLowerCase().includes(tag.toLowerCase())) {
+        score += 10;
+        currentReasons.push(`API tag "${tag}" correlates with BIAN Capability "${domain.businessCapability}"`);
+      }
+    }
+
+    // Cap total score at 98% (transparent score)
+    const finalScore = Math.min(98, Math.max(15, score));
+
+    if (finalScore > highestScore) {
+      highestScore = finalScore;
+      bestMatchDomain = domain;
+      bestOperation = selectedOp;
+      bestEvidence = {
+        terminologyMatch: termMatch,
+        schemaMatch: schemaMatch || boMatch,
+        behaviorMatch: behaviorMatch,
+        businessObjectMatch: boMatch,
+        matchedKeywords: Array.from(new Set(currentMatchedKeywords)),
+        reasons: currentReasons
+      };
+    }
+  }
+
