@@ -32,3 +32,32 @@ export function analyzeAndMapApi(
     let behaviorMatch = false;
     let boMatch = false;
 
+    // Signal 1: Terminology & Domain Keywords match (35 pts max)
+    const domainKeywords = [
+      domain.name.toLowerCase(),
+      domain.code.toLowerCase(),
+      ...domain.name.toLowerCase().split(' ')
+    ];
+
+    for (const kw of domainKeywords) {
+      if (kw.length > 3 && apiText.includes(kw)) {
+        score += 15;
+        termMatch = true;
+        currentMatchedKeywords.push(kw);
+      }
+    }
+    if (termMatch) {
+      currentReasons.push(`Domain terminology "${domain.name}" matched endpoint path/summary`);
+    }
+
+    // Signal 2: Business Objects match (25 pts max)
+    for (const bo of domain.businessObjects) {
+      const boLower = bo.toLowerCase();
+      if (apiText.includes(boLower) || allFields.some(f => f.includes(boLower.split(' ')[0]))) {
+        score += 15;
+        boMatch = true;
+        currentMatchedKeywords.push(bo);
+        currentReasons.push(`Payload payload entity matches BIAN Business Object "${bo}"`);
+      }
+    }
+
