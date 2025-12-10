@@ -104,3 +104,40 @@ export function analyzeAndMapApi(
     }
   }
 
+  // Fallback domain if no high match
+  if (!bestMatchDomain) {
+    bestMatchDomain = customDomains[0];
+  }
+
+  // Generate transparent potential warnings
+  if (highestScore < 60) {
+    warnings.push('Low confidence matching score (< 60%). Architect manual review recommended.');
+  }
+  if (!api.requestSchema && api.method === 'POST') {
+    warnings.push('Missing request schema payload specification for POST operation.');
+  }
+  if (api.securityPolicy === 'None') {
+    warnings.push('Security Policy set to "None". BIAN domain isolation requires OAuth2/mTLS.');
+  }
+
+  let status: ApiMappingResult['status'] = 'CANDIDATE';
+  if (highestScore >= 80) status = 'VERIFIED';
+  else if (highestScore < 50) status = 'NEEDS_REVIEW';
+
+  const isoMsg = bestMatchDomain.iso20022Mappings.length > 0 ? bestMatchDomain.iso20022Mappings[0] : undefined;
+
+  return {
+    apiId: api.id,
+    apiPath: api.path,
+    apiMethod: api.method,
+    targetBianDomainId: bestMatchDomain.id,
+    targetBianDomainName: bestMatchDomain.name,
+    targetOperationId: bestOperation.id,
+    targetOperationName: bestOperation.name,
+    confidenceScore: highestScore,
+    evidence: bestEvidence,
+    warnings,
+    status,
+    iso20022Message: isoMsg
+  };
+}
