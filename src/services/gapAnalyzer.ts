@@ -28,3 +28,21 @@ export function calculateGapAnalysis(
       if (domain.name.includes('Fraud') || domain.name.includes('Regulatory')) {
         riskLevel = 'HIGH';
         recommendedAction = `CRITICAL GAP: Missing financial crime / compliance domain ${domain.name}. Prioritize implementation.`;
+      }
+    }
+
+    const missingOperations = domain.operations.map(op => op.name);
+
+    return {
+      bianDomainId: domain.id,
+      domainName: domain.name,
+      assetType: domain.assetType,
+      businessCapability: domain.businessCapability,
+      coverageStatus,
+      mappedApiCount: mappedCount,
+      riskLevel,
+      missingOperations,
+      recommendedAction
+    };
+  });
+}
