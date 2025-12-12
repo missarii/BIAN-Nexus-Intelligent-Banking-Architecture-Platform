@@ -110,3 +110,36 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
       </div>
 
+      {/* ─── Nav tabs ────────────────────────────────────────────── */}
+      <div
+        className="max-w-screen-2xl mx-auto px-5 flex items-center gap-1 overflow-x-auto py-1.5"
+        style={{ borderTop: '1px solid rgba(255,255,255,.04)' }}
+      >
+        {navItems.map(item => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${
+                isActive ? 'nav-tab-active' : 'nav-tab-inactive'
+              }`}
+            >
+              <Icon className={`h-3.5 w-3.5 ${isActive ? item.color : 'text-slate-500'}`} />
+              <span>{item.label}</span>
+              {item.badge !== undefined && item.badge > 0 && (
+                <span
+                  className="ml-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold"
+                  style={{ background: 'rgba(239,68,68,.25)', color: '#fca5a5', border: '1px solid rgba(239,68,68,.4)' }}
+                >
+                  {item.badge}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </header>
+  );
+};
