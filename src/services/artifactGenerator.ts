@@ -64,3 +64,41 @@ export function generateMermaidDiagram(mappings: ApiMappingResult[], topics: Eve
   return mermaid;
 }
 
+export function generateSpringBootCode(domain: BIANServiceDomain): string {
+  const className = domain.name.replace(/ /g, '');
+  return `package com.bian.nexus.domain.${className.toLowerCase()}.controller;
+
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+/**
+ * Modernized Target Microservice for BIAN Service Domain: ${domain.name}
+ * Capability: ${domain.businessCapability}
+ * Control Record: ${domain.controlRecord}
+ */
+@RestController
+@RequestMapping("/api/v1/${domain.name.toLowerCase().replace(/ /g, '-')}")
+@RequiredArgsConstructor
+@Slf4j
+public class ${className}Controller {
+
+${domain.operations.map(op => {
+  const methodName = op.name.replace(/ /g, '');
+  const httpMethod = op.actionType === 'Retrieve' ? '@GetMapping' : '@PostMapping';
+  return `  /**
+   * BIAN Operation: ${op.name} (${op.actionType})
+   * Description: ${op.description}
+   */
+  ${httpMethod}("${op.actionType === 'Retrieve' ? '/{id}' : ''}")
+  public ResponseEntity<?> ${methodName.charAt(0).toLowerCase() + methodName.slice(1)}(
+      @RequestBody(required = false) Object payload) {
+      log.info("Executing BIAN operation ${op.name}");
+      // TODO: Implement domain logic with ${domain.controlRecord}
+      return ResponseEntity.ok().build();
+  }`;
+}).join('\n\n')}
+}
+`;
+}
