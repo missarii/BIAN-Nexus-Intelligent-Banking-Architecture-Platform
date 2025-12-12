@@ -75,3 +75,38 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
+        {/* Metric pills */}
+        <div className="hidden lg:flex items-center gap-2 text-[11px] font-semibold">
+          {[
+            { label: 'APIs',    value: stats.apisCount,        color: '#67e8f9' },
+            { label: 'Domains', value: stats.bianDomainsCount, color: '#86efac' },
+            { label: 'Mapped',  value: stats.mappedCount,      color: '#a5b4fc' },
+            { label: 'Topics',  value: stats.kafkaTopicsCount, color: '#fde68a' },
+          ].map(m => (
+            <div key={m.label} className="metric-badge">
+              <Activity className="h-3 w-3" style={{ color: m.color }} />
+              <span style={{ color: '#64748b' }}>{m.label}</span>
+              <span className="font-bold tabular-nums" style={{ color: m.color }}>{m.value}</span>
+            </div>
+          ))}
+          {stats.issuesCount > 0 && (
+            <div className="metric-badge" style={{ borderColor: 'rgba(239,68,68,.3)', background: 'rgba(239,68,68,.08)' }}>
+              <ShieldAlert className="h-3 w-3 text-rose-400" />
+              <span className="text-rose-300">Issues</span>
+              <span className="font-bold text-rose-400 tabular-nums">{stats.issuesCount}</span>
+            </div>
+          )}
+        </div>
+
+        {/* AI Advisor CTA */}
+        <button
+          onClick={openAiAdvisor}
+          className="btn-primary shrink-0"
+          style={{ fontSize: '12px', padding: '8px 16px' }}
+        >
+          <Sparkles className="h-4 w-4 animate-pulse" />
+          <span className="hidden sm:inline">AI Advisor</span>
+          <span className="sm:hidden">AI</span>
+        </button>
+      </div>
+
