@@ -40,3 +40,63 @@ export const BianKnowledgeRepo: React.FC<BianKnowledgeRepoProps> = ({ domains })
   return (
     <div className="max-w-screen-2xl mx-auto px-5 py-7 space-y-6 animate-fadeIn">
 
+      {/* ─── Hero banner ─────────────────────────────────────────── */}
+      <div className="card-gradient-border p-6 rounded-2xl overflow-hidden relative">
+        {/* decorative glow blob */}
+        <div className="absolute -top-12 -right-12 h-40 w-40 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(6,182,212,.18), transparent 70%)', filter: 'blur(20px)', pointerEvents: 'none' }} />
+
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <div className="h-7 w-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(6,182,212,.15)' }}>
+                <BookOpen className="h-4 w-4 text-cyan-400" />
+              </div>
+              <h2 className="text-lg font-extrabold text-slate-100">BIAN 14.0 Knowledge Repository</h2>
+            </div>
+            <p className="text-sm" style={{ color: '#64748b' }}>
+              Official Service Domains, Control Records, Behavior Qualifiers &amp; ISO 20022 crosswalk — December 2025 release.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span className="px-3 py-1.5 rounded-xl text-[11px] font-bold tracking-wide"
+              style={{ background: 'rgba(6,182,212,.12)', border: '1px solid rgba(6,182,212,.25)', color: '#67e8f9' }}>
+              BIAN 14.0 · Dec 2025
+            </span>
+            <span className="px-3 py-1.5 rounded-xl text-[11px] font-bold"
+              style={{ background: 'rgba(30,41,59,.8)', border: '1px solid rgba(255,255,255,.08)', color: '#94a3b8' }}>
+              {domains.length} Domains
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* ─── Search + filters ────────────────────────────────────── */}
+      <div className="flex flex-col sm:flex-row gap-3">
+        <div className="relative flex-1">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <input
+            type="text"
+            placeholder="Search domain name, code, or business capability…"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm text-slate-200 placeholder-slate-600 outline-none transition-all"
+            style={{ background: 'rgba(15,23,42,.8)', border: '1px solid rgba(255,255,255,.07)' }}
+            onFocus={e => (e.currentTarget.style.borderColor = 'rgba(6,182,212,.4)')}
+            onBlur={e  => (e.currentTarget.style.borderColor = 'rgba(255,255,255,.07)')}
+          />
+        </div>
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+          {assetTypes.map(a => (
+            <button key={a} onClick={() => setAsset(a)}
+              className="px-3.5 py-2 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer"
+              style={{
+                background:   assetFilter === a ? 'linear-gradient(135deg,#06b6d4,#3b82f6)' : 'rgba(15,23,42,.7)',
+                color:        assetFilter === a ? '#020817' : '#64748b',
+                border:       assetFilter === a ? 'none' : '1px solid rgba(255,255,255,.06)',
+                boxShadow:    assetFilter === a ? '0 4px 12px rgba(6,182,212,.3)' : 'none',
+              }}>{a}</button>
+          ))}
+        </div>
+      </div>
+
