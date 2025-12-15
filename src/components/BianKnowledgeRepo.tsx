@@ -100,3 +100,43 @@ export const BianKnowledgeRepo: React.FC<BianKnowledgeRepoProps> = ({ domains })
         </div>
       </div>
 
+      {/* ─── Body ───────────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        {/* Domain list */}
+        <div className="lg:col-span-5 space-y-2.5 max-h-[680px] overflow-y-auto pr-0.5">
+          {filtered.map(domain => {
+            const active = selectedDomain.id === domain.id;
+            const bg = PATTERN_COLORS[domain.functionalPattern] ?? 'rgba(30,41,59,.5)';
+            return (
+              <button
+                key={domain.id}
+                onClick={() => setSelectedDomain(domain)}
+                className={`w-full text-left p-4 rounded-xl transition-all duration-150 cursor-pointer ${active ? 'glass-panel-glow' : 'glass-panel hover:border-slate-700/60'}`}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold"
+                      style={{ background: 'rgba(6,182,212,.12)', color: '#67e8f9', border: '1px solid rgba(6,182,212,.2)' }}>
+                      {domain.code}
+                    </span>
+                    <span className="font-bold text-[13px] text-slate-200">{domain.name}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold"
+                      style={{ background: bg, color: PATTERN_TEXT[domain.functionalPattern] ?? '#94a3b8' }}>
+                      {domain.functionalPattern}
+                    </span>
+                    {active && <ChevronRight className="h-3.5 w-3.5 text-cyan-400" />}
+                  </div>
+                </div>
+                <p className="text-[11px] line-clamp-2 leading-relaxed" style={{ color: '#64748b' }}>{domain.description}</p>
+                <div className="mt-2.5 flex items-center justify-between">
+                  <span className="text-[10px] font-medium" style={{ color: '#475569' }}>{domain.businessCapability}</span>
+                  <span className="text-[10px] font-bold text-cyan-400 font-mono">{domain.operations.length} ops</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
