@@ -140,3 +140,73 @@ export const BianKnowledgeRepo: React.FC<BianKnowledgeRepoProps> = ({ domains })
           })}
         </div>
 
+        {/* Inspector panel */}
+        <div className="lg:col-span-7 glass-panel p-6 rounded-2xl space-y-5 animate-fadeIn">
+          {/* Domain header */}
+          <div className="flex items-start justify-between pb-4" style={{ borderBottom: '1px solid rgba(255,255,255,.06)' }}>
+            <div>
+              <div className="flex items-center gap-2.5 mb-1">
+                <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-extrabold"
+                  style={{ background: 'rgba(6,182,212,.12)', color: '#67e8f9', border: '1px solid rgba(6,182,212,.22)' }}>
+                  {selectedDomain.code}
+                </span>
+                <h2 className="text-xl font-extrabold text-slate-100">{selectedDomain.name}</h2>
+              </div>
+              <p className="text-[12px]" style={{ color: '#475569' }}>
+                <span className="text-slate-400">Asset:</span> {selectedDomain.assetType} &nbsp;·&nbsp;
+                <span className="text-slate-400">Capability:</span>{' '}
+                <span style={{ color: '#67e8f9' }}>{selectedDomain.businessCapability}</span>
+              </p>
+            </div>
+            <span className="px-3 py-1 rounded-lg text-[11px] font-semibold"
+              style={{ background: PATTERN_COLORS[selectedDomain.functionalPattern], color: PATTERN_TEXT[selectedDomain.functionalPattern], border: `1px solid ${PATTERN_TEXT[selectedDomain.functionalPattern]}44` }}>
+              {selectedDomain.functionalPattern} Pattern
+            </span>
+          </div>
+
+          {/* Description */}
+          <p className="text-[13px] leading-relaxed text-slate-300">{selectedDomain.description}</p>
+
+          {/* Meta row */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="p-3 rounded-xl" style={{ background: 'rgba(15,23,42,.8)', border: '1px solid rgba(255,255,255,.06)' }}>
+              <span className="section-eyebrow block mb-1">Control Record</span>
+              <span className="text-[13px] font-semibold text-slate-200">{selectedDomain.controlRecord}</span>
+            </div>
+            <div className="p-3 rounded-xl" style={{ background: 'rgba(15,23,42,.8)', border: '1px solid rgba(255,255,255,.06)' }}>
+              <span className="section-eyebrow block mb-1">Functional Pattern</span>
+              <span className="text-[13px] font-bold" style={{ color: PATTERN_TEXT[selectedDomain.functionalPattern] }}>{selectedDomain.functionalPattern}</span>
+            </div>
+          </div>
+
+          {/* Service Operations */}
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <Server className="h-4 w-4 text-cyan-400" />
+              <span className="section-eyebrow">Service Operations ({selectedDomain.operations.length})</span>
+            </div>
+            <div className="space-y-2 max-h-[200px] overflow-y-auto pr-0.5">
+              {selectedDomain.operations.map(op => (
+                <div key={op.id} className="flex items-start justify-between p-3 rounded-xl gap-3"
+                  style={{ background: 'rgba(15,23,42,.7)', border: '1px solid rgba(255,255,255,.05)' }}>
+                  <div>
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md uppercase"
+                        style={{ background: 'rgba(99,102,241,.15)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,.25)' }}>
+                        {op.actionType}
+                      </span>
+                      <span className="text-[12px] font-bold text-slate-200">{op.name}</span>
+                    </div>
+                    <p className="text-[11px]" style={{ color: '#64748b' }}>{op.description}</p>
+                  </div>
+                  {op.behaviorQualifier && (
+                    <span className="shrink-0 text-[9px] font-mono px-2 py-0.5 rounded-md whitespace-nowrap"
+                      style={{ background: 'rgba(6,182,212,.08)', color: '#67e8f9', border: '1px solid rgba(6,182,212,.15)' }}>
+                      BQ: {op.behaviorQualifier}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
