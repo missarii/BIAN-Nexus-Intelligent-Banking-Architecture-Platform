@@ -210,3 +210,41 @@ export const BianKnowledgeRepo: React.FC<BianKnowledgeRepoProps> = ({ domains })
             </div>
           </div>
 
+          {/* Business Objects + ISO */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1" style={{ borderTop: '1px solid rgba(255,255,255,.05)' }}>
+            <div>
+              <div className="flex items-center gap-1.5 mb-2.5">
+                <FileCode2 className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="section-eyebrow">Business Objects</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {selectedDomain.businessObjects.map(bo => (
+                  <span key={bo} className="px-2.5 py-1 text-[11px] font-medium rounded-lg"
+                    style={{ background: 'rgba(16,185,129,.1)', color: '#6ee7b7', border: '1px solid rgba(16,185,129,.2)' }}>
+                    {bo}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5 mb-2.5">
+                <Link2 className="h-3.5 w-3.5 text-indigo-400" />
+                <span className="section-eyebrow">ISO 20022 Crosswalk</span>
+              </div>
+              <div className="space-y-1.5">
+                {selectedDomain.iso20022Mappings.length > 0 ? selectedDomain.iso20022Mappings.map(iso => (
+                  <div key={iso} className="text-[11px] font-mono px-2.5 py-1.5 rounded-lg"
+                    style={{ background: 'rgba(99,102,241,.08)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,.15)' }}>
+                    {iso}
+                  </div>
+                )) : (
+                  <span className="text-[11px]" style={{ color: '#475569' }}>No ISO 20022 mapping defined.</span>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
