@@ -173,3 +173,78 @@ export const ApiImporterMapper: React.FC<ApiImporterMapperProps> = ({
           })}
         </div>
 
+        {/* Inspector */}
+        <div className="lg:col-span-7 glass-panel p-6 rounded-2xl space-y-5 animate-fadeIn">
+
+          {/* Header */}
+          <div className="flex items-start justify-between pb-4" style={{ borderBottom: '1px solid rgba(255,255,255,.06)' }}>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold"
+                  style={{ background: ms.bg, color: ms.color, border: `1px solid ${ms.border}` }}>
+                  {activeMapping.apiMethod}
+                </span>
+                <span className="font-mono font-bold text-[13px] text-slate-100">{activeMapping.apiPath}</span>
+              </div>
+              <p className="text-[11px]" style={{ color: '#64748b' }}>{selectedApi.summary}</p>
+            </div>
+            <div className="text-right">
+              <div className="text-3xl font-extrabold font-mono" style={{ color: activeMapping.confidenceScore >= 80 ? '#34d399' : activeMapping.confidenceScore >= 60 ? '#fbbf24' : '#f87171' }}>
+                {activeMapping.confidenceScore}<span className="text-base text-slate-500">%</span>
+              </div>
+              <span className="text-[9px] uppercase font-bold tracking-widest" style={{ color: '#475569' }}>Match Score</span>
+            </div>
+          </div>
+
+          {/* Confidence bar large */}
+          <div className="confidence-bar">
+            <div className="confidence-fill" style={{ width: `${activeMapping.confidenceScore}%` }} />
+          </div>
+
+          {/* BIAN Target card */}
+          <div className="p-4 rounded-xl relative overflow-hidden"
+            style={{ background: 'linear-gradient(135deg, rgba(6,182,212,.06), rgba(99,102,241,.06))', border: '1px solid rgba(6,182,212,.2)' }}>
+            <div className="absolute -top-6 -right-6 h-20 w-20 rounded-full pointer-events-none"
+              style={{ background: 'radial-gradient(circle,rgba(6,182,212,.15),transparent 70%)', filter: 'blur(12px)' }} />
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-cyan-400" />
+                <span className="text-[13px] font-bold text-slate-100">BIAN 14.0 Target Recommendation</span>
+              </div>
+              <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold"
+                style={{ background: ss.bg, color: ss.color, border: `1px solid ${ss.border}` }}>
+                {activeMapping.status}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <span className="section-eyebrow block mb-0.5">BIAN Service Domain</span>
+                <span className="text-[14px] font-bold text-cyan-300">{activeMapping.targetBianDomainName}</span>
+              </div>
+              <div>
+                <span className="section-eyebrow block mb-0.5">Service Operation</span>
+                <span className="text-[13px] font-semibold text-indigo-300">{activeMapping.targetOperationName}</span>
+              </div>
+            </div>
+            {activeMapping.iso20022Message && (
+              <div className="mt-3 px-3 py-2 rounded-lg font-mono text-[11px]"
+                style={{ background: 'rgba(0,0,0,.3)', color: '#6ee7b7', border: '1px solid rgba(16,185,129,.15)' }}>
+                ISO 20022: <span className="font-bold">{activeMapping.iso20022Message}</span>
+              </div>
+            )}
+          </div>
+
+          {/* Evidence */}
+          <div>
+            <span className="section-eyebrow block mb-2.5">Signal Evidence &amp; Matching Reasoning</span>
+            <div className="space-y-1.5">
+              {activeMapping.evidence.reasons.map((r, i) => (
+                <div key={i} className="flex items-start gap-2 p-2.5 rounded-lg text-[12px]"
+                  style={{ background: 'rgba(16,185,129,.06)', border: '1px solid rgba(16,185,129,.12)' }}>
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span style={{ color: '#cbd5e1' }}>{r}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
