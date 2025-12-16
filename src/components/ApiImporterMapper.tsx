@@ -127,3 +127,49 @@ export const ApiImporterMapper: React.FC<ApiImporterMapperProps> = ({
         </div>
       )}
 
+      {/* ─── Main grid ──────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        {/* Catalog list */}
+        <div className="lg:col-span-5 space-y-2 max-h-[660px] overflow-y-auto pr-0.5">
+          {apis.map(api => {
+            const m = METHOD_STYLE[api.method] ?? METHOD_STYLE.POST;
+            const mapR = mappings.find(r => r.apiId === api.id);
+            const isActive = selectedApi.id === api.id;
+            return (
+              <button key={api.id} onClick={() => setSelectedApi(api)}
+                className={`w-full text-left p-4 rounded-xl transition-all duration-150 cursor-pointer ${isActive ? 'glass-panel-glow' : 'glass-panel hover:border-slate-700/50'}`}>
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold"
+                      style={{ background: m.bg, color: m.color, border: `1px solid ${m.border}` }}>
+                      {api.method}
+                    </span>
+                    <span className="text-[11px] font-medium" style={{ color: '#64748b' }}>{api.serviceName}</span>
+                  </div>
+                  {mapR && (
+                    <span className="text-[11px] font-bold font-mono"
+                      style={{ color: mapR.confidenceScore >= 80 ? '#34d399' : mapR.confidenceScore >= 60 ? '#fbbf24' : '#f87171' }}>
+                      {mapR.confidenceScore}%
+                    </span>
+                  )}
+                </div>
+                <p className="text-[12px] font-mono font-bold text-slate-200 truncate">{api.path}</p>
+                <p className="text-[11px] mt-0.5 line-clamp-1" style={{ color: '#64748b' }}>{api.summary}</p>
+                {mapR && (
+                  <div className="mt-2.5 flex items-center justify-between">
+                    <span className="text-[11px]" style={{ color: '#475569' }}>
+                      <span style={{ color: '#64748b' }}>→ BIAN:</span>{' '}
+                      <span style={{ color: '#67e8f9' }} className="font-semibold">{mapR.targetBianDomainName}</span>
+                    </span>
+                    {/* mini confidence bar */}
+                    <div className="confidence-bar w-16">
+                      <div className="confidence-fill" style={{ width: `${mapR.confidenceScore}%` }} />
+                    </div>
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
