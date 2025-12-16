@@ -74,3 +74,56 @@ export const ApiImporterMapper: React.FC<ApiImporterMapperProps> = ({
   return (
     <div className="max-w-screen-2xl mx-auto px-5 py-7 space-y-6 animate-fadeIn">
 
+      {/* ─── Hero ───────────────────────────────────────────────── */}
+      <div className="card-gradient-border p-5 rounded-2xl relative overflow-hidden">
+        <div className="absolute -bottom-8 -right-8 h-32 w-32 rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle,rgba(99,102,241,.15),transparent 70%)', filter: 'blur(16px)' }} />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <div className="h-7 w-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(99,102,241,.15)' }}>
+                <Layers className="h-4 w-4" style={{ color: '#a5b4fc' }} />
+              </div>
+              <h2 className="text-lg font-extrabold text-slate-100">API Importer &amp; Intelligent BIAN Mapper</h2>
+            </div>
+            <p className="text-[12px]" style={{ color: '#64748b' }}>
+              Multi-signal NLP engine: keyword → business-object → behavior → ISO 20022 analysis against BIAN 14.0 domains.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button onClick={() => setShowImporter(!showImporter)}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-[12px] font-semibold cursor-pointer transition-all"
+              style={{ background: 'rgba(30,41,59,.8)', color: '#94a3b8', border: '1px solid rgba(255,255,255,.08)' }}>
+              <Upload className="h-3.5 w-3.5 text-cyan-400" />
+              Import API
+            </button>
+            <button onClick={handleRunAll} disabled={isRunning} className="btn-primary" style={{ fontSize: '12px', padding: '8px 16px' }}>
+              <Play className="h-3.5 w-3.5" />
+              {isRunning ? 'Mapping…' : 'Run Mapper Engine'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ─── Inline Importer ────────────────────────────────────── */}
+      {showImporter && (
+        <div className="card-gradient-border p-5 rounded-2xl space-y-3 animate-fadeIn">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center gap-2">
+              <Code2 className="h-4 w-4 text-cyan-400" />
+              <span className="text-[13px] font-bold text-slate-200">Paste OpenAPI 3.x Endpoint JSON</span>
+            </div>
+            <button onClick={() => setShowImporter(false)} className="text-[11px] text-slate-500 hover:text-slate-300 cursor-pointer">✕ Close</button>
+          </div>
+          <textarea rows={5}
+            placeholder={'{\n  "serviceName": "card-service",\n  "path": "/api/v1/cards/capture",\n  "method": "POST",\n  "summary": "Process POS Card Capture",\n  "tags": ["Cards", "Payments"]\n}'}
+            value={importJson}
+            onChange={e => setImportJson(e.target.value)}
+            className="w-full p-3 rounded-xl font-mono text-[11px] outline-none transition-all resize-none"
+            style={{ background: '#010b18', border: '1px solid rgba(6,182,212,.2)', color: '#67e8f9' }} />
+          <button onClick={handleImport} className="btn-primary" style={{ fontSize: '12px' }}>
+            <Plus className="h-4 w-4" /> Parse &amp; Map Endpoint
+          </button>
+        </div>
+      )}
+
