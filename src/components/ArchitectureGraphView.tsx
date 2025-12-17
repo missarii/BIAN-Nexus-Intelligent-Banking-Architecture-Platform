@@ -129,3 +129,44 @@ export const ArchitectureGraphView: React.FC<ArchitectureGraphViewProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+      {/* Top Controls Bar */}
+      <div className="glass-panel p-4 rounded-2xl border border-cyan-500/20 bg-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center space-x-3">
+          <GitFork className="h-6 w-6 text-cyan-400" />
+          <div>
+            <h2 className="text-base font-bold text-slate-100">Multi-Dimensional Architecture Graph</h2>
+            <p className="text-xs text-slate-400">Interactive relationship mesh: Internal APIs ➔ BIAN Service Domains ➔ Kafka Topics</p>
+          </div>
+        </div>
+
+        <div className="flex items-center space-x-3 text-xs">
+          <div className="flex items-center space-x-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
+            <span className="h-2.5 w-2.5 rounded-full bg-indigo-500" />
+            <span className="text-slate-300">API Layer</span>
+          </div>
+          <div className="flex items-center space-x-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
+            <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
+            <span className="text-slate-300">BIAN 14.0 Domain</span>
+          </div>
+          <div className="flex items-center space-x-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+            <span className="text-slate-300">Kafka Bus</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Graph Workspace Container */}
+      <div className="h-[640px] w-full rounded-2xl border border-slate-800 bg-slate-950 relative overflow-hidden shadow-2xl">
+        <ReactFlow
+          nodes={initialNodes}
+          edges={initialEdges}
+          fitView
+          colorMode="dark"
+        >
+          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#334155" />
+          <Controls />
+        </ReactFlow>
+      </div>
+    </div>
+  );
+};
