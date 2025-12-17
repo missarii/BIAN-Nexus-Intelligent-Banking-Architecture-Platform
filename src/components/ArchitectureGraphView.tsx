@@ -78,3 +78,54 @@ export const ArchitectureGraphView: React.FC<ArchitectureGraphViewProps> = ({
       });
     });
 
+    // 3. Database & Kafka Event Nodes (Right Column)
+    topics.forEach((topic, index) => {
+      nodes.push({
+        id: `node-kafka-${topic.id}`,
+        type: 'default',
+        position: { x: 740, y: index * 150 + 60 },
+        data: {
+          label: (
+            <div className="p-3 bg-slate-900 border border-amber-500/40 rounded-xl text-left w-56 shadow-lg shadow-amber-500/10">
+              <div className="flex items-center justify-between text-[10px] font-mono text-amber-400">
+                <span>KAFKA TOPIC</span>
+                <span>{topic.partitions} P</span>
+              </div>
+              <div className="font-bold text-xs text-amber-200 mt-1 truncate">{topic.topicName}</div>
+              <div className="text-[10px] text-slate-400 mt-1">Schema: {topic.schemaType}</div>
+            </div>
+          )
+        }
+      });
+    });
+
+    // Connect APIs to BIAN Domains based on mappings
+    mappings.forEach(m => {
+      edges.push({
+        id: `edge-api-bian-${m.apiId}`,
+        source: `node-api-${m.apiId}`,
+        target: `node-bian-${m.targetBianDomainId}`,
+        animated: true,
+        label: `${m.confidenceScore}%`,
+        style: { stroke: m.confidenceScore >= 80 ? '#06b6d4' : '#f59e0b', strokeWidth: 2 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: '#06b6d4' }
+      });
+    });
+
+    // Connect BIAN Domains to Kafka Topics
+    topics.forEach(t => {
+      edges.push({
+        id: `edge-bian-kafka-${t.id}`,
+        source: `node-bian-${t.bianDomainId}`,
+        target: `node-kafka-${t.id}`,
+        animated: true,
+        style: { stroke: '#f59e0b', strokeDasharray: '5,5', strokeWidth: 2 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: '#f59e0b' }
+      });
+    });
+
+    return { initialNodes: nodes, initialEdges: edges };
+  }, [apis, mappings, topics, domains]);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
