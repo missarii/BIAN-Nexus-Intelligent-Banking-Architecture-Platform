@@ -248,3 +248,43 @@ export const ApiImporterMapper: React.FC<ApiImporterMapperProps> = ({
             </div>
           </div>
 
+          {/* Warnings */}
+          {activeMapping.warnings.length > 0 && (
+            <div>
+              <span className="section-eyebrow block mb-2 text-amber-400">⚠ Risk &amp; Mismatch Warnings</span>
+              <div className="space-y-1.5">
+                {activeMapping.warnings.map((w, i) => (
+                  <div key={i} className="flex items-start gap-2 p-2.5 rounded-lg text-[12px]"
+                    style={{ background: 'rgba(245,158,11,.06)', border: '1px solid rgba(245,158,11,.2)' }}>
+                    <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <span style={{ color: '#fde68a' }}>{w}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Domain override */}
+          <div className="flex items-center justify-between pt-2" style={{ borderTop: '1px solid rgba(255,255,255,.05)' }}>
+            <span className="text-[11px] font-medium" style={{ color: '#475569' }}>Manual override target domain:</span>
+            <div className="relative">
+              <select
+                value={activeMapping.targetBianDomainId}
+                onChange={e => {
+                  const dom = domains.find(d => d.id === e.target.value);
+                  if (dom) setMappings(prev => prev.map(m => m.apiId === selectedApi.id
+                    ? { ...m, targetBianDomainId: dom.id, targetBianDomainName: dom.name, targetOperationName: dom.operations[0].name, status: 'VERIFIED' }
+                    : m));
+                }}
+                className="appearance-none pl-3 pr-8 py-1.5 rounded-lg text-[11px] font-semibold outline-none cursor-pointer"
+                style={{ background: 'rgba(15,23,42,.9)', border: '1px solid rgba(255,255,255,.08)', color: '#94a3b8' }}>
+                {domains.map(d => <option key={d.id} value={d.id}>{d.code} – {d.name}</option>)}
+              </select>
+              <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 h-3 w-3 text-slate-500 pointer-events-none" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
