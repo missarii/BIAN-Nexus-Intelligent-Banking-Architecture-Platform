@@ -65,3 +65,56 @@ export const EventTopologyView: React.FC<EventTopologyViewProps> = ({ topics }) 
 
               <p className="text-[11px] leading-relaxed" style={{ color: '#64748b' }}>{topic.description}</p>
 
+              {/* Producer → consumers flow */}
+              <div className="p-3 rounded-xl space-y-2.5" style={{ background: 'rgba(10,15,30,.6)', border: '1px solid rgba(255,255,255,.05)' }}>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <Layers className="h-3 w-3 text-cyan-400" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#475569' }}>Producer</span>
+                  </div>
+                  <span className="font-mono text-[11px] font-bold text-cyan-300">{topic.producerService}</span>
+                </div>
+                <div className="flex items-center justify-center">
+                  <ArrowRight className="h-3.5 w-3.5" style={{ color: '#334155' }} />
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5 mb-1.5">
+                    <Users className="h-3 w-3 text-indigo-400" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#475569' }}>Consumers</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {topic.consumerServices.map(c => (
+                      <span key={c} className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold"
+                        style={{ background: 'rgba(99,102,241,.12)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,.2)' }}>
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Security footer */}
+              <div className="flex items-center justify-between pt-1" style={{ borderTop: '1px solid rgba(255,255,255,.05)' }}>
+                {topic.encrypted ? (
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: '#34d399' }}>
+                    <Lock className="h-3.5 w-3.5" /> TLS Encrypted
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: '#f87171' }}>
+                    <ShieldAlert className="h-3.5 w-3.5" /> Plain — No Encryption
+                  </div>
+                )}
+                {topic.containsPII && (
+                  <span className="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase"
+                    style={{ background: 'rgba(239,68,68,.15)', color: '#fca5a5', border: '1px solid rgba(239,68,68,.3)' }}>
+                    PII Payload
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
