@@ -74,3 +74,60 @@ export const GapAnalyzerView: React.FC<GapAnalyzerViewProps> = ({ gapItems }) =>
         </div>
       </div>
 
+      {/* ─── Gap grid ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        {gapItems.map(item => {
+          const cs = COVERAGE_STYLE[item.coverageStatus];
+          const rs = RISK_STYLE[item.riskLevel];
+          return (
+            <div key={item.bianDomainId}
+              className="glass-panel p-5 rounded-2xl space-y-4 transition-all duration-200"
+              style={{ borderColor: item.coverageStatus === 'UNMAPPED' ? 'rgba(239,68,68,.25)' : undefined }}>
+
+              {/* Header */}
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="section-eyebrow block mb-1">{item.assetType}</span>
+                  <h3 className="font-bold text-[14px] text-slate-100">{item.domainName}</h3>
+                </div>
+                <div className="flex flex-col items-end gap-1.5">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-bold"
+                    style={{ background: cs.bg, color: cs.color, border: `1px solid ${cs.border}` }}>
+                    {item.coverageStatus}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-bold"
+                    style={{ background: rs.bg, color: rs.color, border: `1px solid ${rs.border}` }}>
+                    {item.riskLevel} RISK
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-[11px]" style={{ color: '#64748b' }}>
+                <span className="font-medium" style={{ color: '#94a3b8' }}>Capability:</span> {item.businessCapability}
+              </p>
+
+              {/* Metrics row */}
+              <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: 'rgba(10,15,30,.5)', border: '1px solid rgba(255,255,255,.05)' }}>
+                <div className="text-center flex-1">
+                  <span className="text-xl font-extrabold tabular-nums" style={{ color: cs.color }}>{item.mappedApiCount}</span>
+                  <span className="text-[9px] uppercase tracking-wider block" style={{ color: '#475569' }}>APIs Mapped</span>
+                </div>
+                <div className="h-8 w-px" style={{ background: 'rgba(255,255,255,.06)' }} />
+                <div className="text-center flex-1">
+                  <span className="text-xl font-extrabold tabular-nums" style={{ color: rs.color }}>{item.riskLevel}</span>
+                  <span className="text-[9px] uppercase tracking-wider block" style={{ color: '#475569' }}>Gap Risk</span>
+                </div>
+              </div>
+
+              {/* Action recommendation */}
+              <div className="p-3 rounded-xl" style={{ background: 'rgba(15,23,42,.7)', border: '1px solid rgba(255,255,255,.05)' }}>
+                <span className="section-eyebrow block mb-1">Recommended Action</span>
+                <p className="text-[11px] leading-relaxed text-slate-300">{item.recommendedAction}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
