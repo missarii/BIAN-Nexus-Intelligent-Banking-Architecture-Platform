@@ -22,3 +22,34 @@ export const ArchitectureValidatorView: React.FC<ArchitectureValidatorViewProps>
   return (
     <div className="max-w-screen-2xl mx-auto px-5 py-7 space-y-6 animate-fadeIn">
 
+      {/* ─── Hero ───────────────────────────────────────────────── */}
+      <div className="card-gradient-border p-5 rounded-2xl relative overflow-hidden">
+        <div className="absolute -top-10 -right-10 h-36 w-36 rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle,rgba(239,68,68,.18),transparent 70%)', filter: 'blur(20px)' }} />
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <div className="h-7 w-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(239,68,68,.15)' }}>
+                <ShieldAlert className="h-4 w-4 text-rose-400" />
+              </div>
+              <h2 className="text-lg font-extrabold text-slate-100">Enterprise Architecture Policy Validator</h2>
+            </div>
+            <p className="text-[12px]" style={{ color: '#64748b' }}>
+              Static compliance engine evaluating BIAN domain boundaries, PII exposure, cyclic dependencies &amp; auth policies.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl"
+              style={{ background: 'rgba(239,68,68,.12)', border: '1px solid rgba(239,68,68,.3)' }}>
+              <ShieldAlert className="h-4 w-4 text-rose-400" />
+              <span className="text-[12px] font-bold text-rose-300">Critical: {critical}</span>
+            </div>
+            <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl"
+              style={{ background: 'rgba(245,158,11,.12)', border: '1px solid rgba(245,158,11,.3)' }}>
+              <AlertTriangle className="h-4 w-4 text-amber-400" />
+              <span className="text-[12px] font-bold text-amber-300">Warning: {warning}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
