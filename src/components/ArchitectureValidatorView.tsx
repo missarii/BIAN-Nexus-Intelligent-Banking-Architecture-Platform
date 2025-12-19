@@ -53,3 +53,50 @@ export const ArchitectureValidatorView: React.FC<ArchitectureValidatorViewProps>
         </div>
       </div>
 
+      {/* ─── Issues ─────────────────────────────────────────────── */}
+      <div className="space-y-3">
+        <span className="section-eyebrow">Active Violations &amp; Compliance Findings ({issues.length})</span>
+        {issues.map((issue, idx) => {
+          const s = SEV_STYLE[issue.severity] ?? SEV_STYLE.INFO;
+          const Icon = s.icon;
+          return (
+            <div key={idx} className="p-5 rounded-2xl space-y-4 transition-all duration-150 animate-fadeIn glass-panel"
+              style={{ borderColor: s.border, background: s.bg }}>
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-3">
+                  <div className="h-8 w-8 rounded-xl shrink-0 flex items-center justify-center"
+                    style={{ background: s.pill.bg, border: `1px solid ${s.pill.border}` }}>
+                    <Icon className={`h-4 w-4 ${s.iconColor}`} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold"
+                        style={{ background: s.pill.bg, color: s.pill.color, border: `1px solid ${s.pill.border}` }}>
+                        {issue.ruleCode}
+                      </span>
+                    </div>
+                    <p className="text-[13px] font-semibold text-slate-200">{issue.message}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide"
+                  style={{ background: s.pill.bg, color: s.pill.color, border: `1px solid ${s.pill.border}` }}>
+                  {issue.severity}
+                </span>
+              </div>
+
+              {/* Remediation card */}
+              <div className="flex items-start gap-3 p-3.5 rounded-xl"
+                style={{ background: 'rgba(10,15,30,.6)', border: '1px solid rgba(255,255,255,.05)' }}>
+                <Wrench className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="section-eyebrow block mb-0.5 text-cyan-400">Remediation Recommendation</span>
+                  <p className="text-[12px] leading-relaxed text-slate-300">{issue.recommendation}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
