@@ -81,3 +81,20 @@ export const ArtifactGeneratorView: React.FC<ArtifactGeneratorViewProps> = ({
         })}
       </div>
 
+      {/* ─── Code output ────────────────────────────────────────── */}
+      <div className="code-block max-h-[560px] overflow-auto">
+        <pre className="whitespace-pre">{outputContent}</pre>
+      </div>
+
+      {/* ─── Info row ───────────────────────────────────────────── */}
+      <div className="flex items-center justify-between px-1">
+        <p className="text-[11px]" style={{ color: '#475569' }}>
+          ⚠ Generated artifacts are draft scaffolds and require human review before production use.
+        </p>
+        <span className="text-[11px] font-mono" style={{ color: '#334155' }}>
+          {outputContent.split('\n').length} lines generated
+        </span>
+      </div>
+    </div>
+  );
+};
