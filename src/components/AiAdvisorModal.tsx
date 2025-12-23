@@ -60,3 +60,47 @@ export const AiAdvisorModal: React.FC<AiAdvisorModalProps> = ({ isOpen, onClose,
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: 'rgba(2,8,23,.8)', backdropFilter: 'blur(20px)' }}>
+      {/* Modal container */}
+      <div className="relative w-full max-w-3xl rounded-2xl max-h-[92vh] overflow-y-auto animate-fadeIn glass-panel"
+        style={{ border: '1px solid rgba(6,182,212,.25)', boxShadow: '0 0 60px rgba(6,182,212,.12)' }}>
+
+        {/* ── Top decorative glow ── */}
+        <div className="absolute -top-12 left-1/2 -translate-x-1/2 h-24 w-64 rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle,rgba(6,182,212,.2),transparent 70%)', filter: 'blur(16px)' }} />
+
+        {/* ── Header ── */}
+        <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid rgba(255,255,255,.06)' }}>
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl flex items-center justify-center pulse-ring"
+              style={{ background: 'rgba(6,182,212,.12)', border: '1px solid rgba(6,182,212,.3)' }}>
+              <Sparkles className="h-5 w-5 text-cyan-400" />
+            </div>
+            <div>
+              <h2 className="text-[16px] font-extrabold text-slate-100">AI Banking Architecture Advisor</h2>
+              <p className="text-[11px]" style={{ color: '#475569' }}>RAG engine queries BIAN 14.0 Dec 2025 knowledge base &amp; ISO 20022 standards</p>
+            </div>
+          </div>
+          <button onClick={onClose}
+            className="h-8 w-8 rounded-lg flex items-center justify-center transition-all cursor-pointer"
+            style={{ background: 'rgba(30,41,59,.8)', border: '1px solid rgba(255,255,255,.06)' }}>
+            <X className="h-4 w-4 text-slate-400" />
+          </button>
+        </div>
+
+        {/* ── Prompt area ── */}
+        <div className="p-6 space-y-4">
+          <div>
+            <span className="section-eyebrow block mb-2">Describe Banking Capability or System Requirement</span>
+            <textarea rows={3} value={prompt} onChange={e => setPrompt(e.target.value)}
+              className="w-full p-3.5 rounded-xl text-[13px] outline-none resize-none transition-all"
+              style={{ background: 'rgba(10,15,30,.8)', border: '1px solid rgba(6,182,212,.18)', color: '#e2e8f0' }}
+              onFocus={e => (e.currentTarget.style.borderColor = 'rgba(6,182,212,.45)')}
+              onBlur={e  => (e.currentTarget.style.borderColor = 'rgba(6,182,212,.18)')} />
+          </div>
+          <button onClick={handleGenerate} disabled={isGenerating} className="btn-primary w-full justify-center" style={{ padding: '11px' }}>
+            <Cpu className="h-4 w-4" />
+            {isGenerating ? 'Synthesizing target architecture…' : 'Generate Target Architecture Blueprint'}
+          </button>
+        </div>
+
+        {/* ── Results ── */}
