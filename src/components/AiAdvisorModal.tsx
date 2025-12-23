@@ -104,3 +104,80 @@ export const AiAdvisorModal: React.FC<AiAdvisorModalProps> = ({ isOpen, onClose,
         </div>
 
         {/* ── Results ── */}
+        {result && (
+          <div className="px-6 pb-6 space-y-5 animate-fadeIn" style={{ borderTop: '1px solid rgba(255,255,255,.06)' }}>
+            <h3 className="font-bold text-cyan-300 pt-5">{result.title}</h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* BIAN Domains */}
+              <div className="p-4 rounded-xl space-y-2.5" style={{ background: 'rgba(10,15,30,.7)', border: '1px solid rgba(6,182,212,.15)' }}>
+                <span className="section-eyebrow">Required BIAN 14.0 Domains</span>
+                {result.requiredBianDomains.map((d: string) => (
+                  <div key={d} className="flex items-center gap-1.5 text-[12px] font-mono font-semibold" style={{ color: '#67e8f9' }}>
+                    <ChevronRight className="h-3 w-3 text-cyan-600" /> {d}
+                  </div>
+                ))}
+              </div>
+
+              {/* ISO 20022 */}
+              <div className="p-4 rounded-xl space-y-2.5" style={{ background: 'rgba(10,15,30,.7)', border: '1px solid rgba(16,185,129,.15)' }}>
+                <span className="section-eyebrow">ISO 20022 Messages</span>
+                {result.isoMessages.map((m: string) => (
+                  <div key={m} className="flex items-center gap-1.5 text-[12px] font-mono font-semibold" style={{ color: '#6ee7b7' }}>
+                    <ChevronRight className="h-3 w-3 text-emerald-600" /> {m}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* API endpoints */}
+            <div className="p-4 rounded-xl space-y-2.5" style={{ background: 'rgba(10,15,30,.7)', border: '1px solid rgba(99,102,241,.15)' }}>
+              <span className="section-eyebrow">Target Microservice APIs</span>
+              {result.apisToScaffold.map((api: any, i: number) => (
+                <div key={i} className="flex items-center justify-between py-2 px-3 rounded-lg"
+                  style={{ background: 'rgba(15,23,42,.8)', border: '1px solid rgba(255,255,255,.05)' }}>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded"
+                      style={{ background: 'rgba(99,102,241,.2)', color: METHOD_COLOR[api.method] ?? '#94a3b8' }}>
+                      {api.method}
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-200">{api.path}</span>
+                  </div>
+                  <span className="text-[10px]" style={{ color: '#64748b' }}>{api.domain}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Kafka topics */}
+            <div className="p-4 rounded-xl space-y-2.5" style={{ background: 'rgba(10,15,30,.7)', border: '1px solid rgba(245,158,11,.15)' }}>
+              <span className="section-eyebrow">Kafka Event Bus Topics</span>
+              {result.eventTopics.map((t: any) => (
+                <div key={t.topic} className="flex items-center justify-between py-2 px-3 rounded-lg"
+                  style={{ background: 'rgba(15,23,42,.8)', border: '1px solid rgba(255,255,255,.05)' }}>
+                  <div className="flex items-center gap-2">
+                    <Radio className="h-3.5 w-3.5 text-amber-400" />
+                    <span className="font-mono text-[11px] text-amber-200">{t.topic}</span>
+                  </div>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded"
+                    style={{ background: 'rgba(6,182,212,.1)', color: '#67e8f9' }}>{t.schema}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Modernization Steps */}
+            <div className="p-4 rounded-xl space-y-2" style={{ background: 'rgba(10,15,30,.7)', border: '1px solid rgba(255,255,255,.06)' }}>
+              <span className="section-eyebrow">Implementation Roadmap</span>
+              {result.steps.map((step: string, i: number) => (
+                <div key={i} className="flex items-start gap-2.5 py-2 px-3 rounded-lg text-[12px] text-slate-300"
+                  style={{ background: 'rgba(15,23,42,.8)', border: '1px solid rgba(255,255,255,.04)' }}>
+                  <span className="text-[10px] font-bold text-cyan-400 font-mono shrink-0">{i + 1}</span>
+                  <span>{step.replace(/^\d+\.\s*/, '')}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
