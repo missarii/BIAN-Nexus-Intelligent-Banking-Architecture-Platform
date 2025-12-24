@@ -94,3 +94,28 @@ export function App() {
         )}
       </main>
 
+      {/* AI Advisor RAG Engine Modal */}
+      <AiAdvisorModal
+        isOpen={isAiAdvisorOpen}
+        onClose={() => setIsAiAdvisorOpen(false)}
+        domains={domains}
+      />
+
+      {/* Footer */}
+      <footer style={{ borderTop: '1px solid rgba(255,255,255,.05)', background: 'rgba(2,8,23,.9)' }} className="py-4 px-6">
+        <div className="max-w-screen-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <div className="h-4 w-4 rounded" style={{ background: 'linear-gradient(135deg,#06b6d4,#6366f1)' }} />
+            <span className="text-[11px] font-semibold" style={{ color: '#334155' }}>BIAN Nexus</span>
+          </div>
+          <p className="text-[10px] text-center" style={{ color: '#1e293b' }}>
+            Intelligent Enterprise Banking Architecture &amp; API Modernization Platform &nbsp;·&nbsp; BIAN 14.0 December 2025 Specification
+          </p>
+          <span className="text-[10px] font-mono" style={{ color: '#1e293b' }}>v1.0.0</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
