@@ -47,3 +47,50 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950">
+      {/* Top Navigation */}
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        openAiAdvisor={() => setIsAiAdvisorOpen(true)}
+        stats={stats}
+      />
+
+      {/* Main Module Content */}
+      <main className="flex-1">
+        {activeTab === 'bian-repo' && <BianKnowledgeRepo domains={domains} />}
+        {activeTab === 'api-mapper' && (
+          <ApiImporterMapper
+            apis={apis}
+            setApis={setApis}
+            mappings={mappings}
+            setMappings={setMappings}
+            domains={domains}
+          />
+        )}
+        {activeTab === 'arch-graph' && (
+          <ArchitectureGraphView
+            apis={apis}
+            mappings={mappings}
+            topics={topics}
+            domains={domains}
+          />
+        )}
+        {activeTab === 'event-topology' && <EventTopologyView topics={topics} />}
+        {activeTab === 'gap-analyzer' && <GapAnalyzerView gapItems={gapItems} />}
+        {activeTab === 'iso20022' && <Iso20022MapperView />}
+        {activeTab === 'validator' && (
+          <ArchitectureValidatorView
+            issues={validationIssues}
+            rules={VALIDATION_RULES}
+          />
+        )}
+        {activeTab === 'generator' && (
+          <ArtifactGeneratorView
+            apis={apis}
+            mappings={mappings}
+            topics={topics}
+            domains={domains}
+          />
+        )}
+      </main>
+
