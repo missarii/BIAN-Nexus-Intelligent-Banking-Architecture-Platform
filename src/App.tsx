@@ -33,3 +33,17 @@ export function App() {
     SAMPLE_INTERNAL_APIS.map(api => analyzeAndMapApi(api, BIAN_14_DOMAINS))
   );
 
+  // Derived Analytics
+  const gapItems = calculateGapAnalysis(mappings, domains);
+  const validationIssues = runArchitectureValidation(apis, topics, mappings);
+
+  const stats = {
+    apisCount: apis.length,
+    bianDomainsCount: domains.length,
+    mappedCount: mappings.filter(m => m.status === 'VERIFIED').length,
+    issuesCount: validationIssues.length,
+    kafkaTopicsCount: topics.length
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950">
