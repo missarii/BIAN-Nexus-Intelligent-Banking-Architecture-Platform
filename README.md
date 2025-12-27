@@ -53,3 +53,69 @@
 
 ---
 
+## 📖 Table of Contents
+
+- [What is BIAN Nexus?](#-what-is-bian-nexus)
+- [The Problem It Solves](#-the-problem-it-solves)
+- [Platform Architecture](#-platform-architecture)
+- [Core Modules](#-core-modules)
+  - [Module 1 — BIAN 14.0 Knowledge Repository](#module-1--bian-140-knowledge-repository)
+  - [Module 2 — API Importer & Multi-Signal Mapper](#module-2--api-importer--multi-signal-mapper)
+  - [Module 3 — Multi-Dimensional Architecture Graph](#module-3--multi-dimensional-architecture-graph)
+  - [Module 4 — Kafka Event Bus Topology](#module-4--kafka-event-bus-topology)
+  - [Module 5 — Capability Gap Analyzer](#module-5--capability-gap-analyzer)
+  - [Module 6 — ISO 20022 Crosswalk Matrix](#module-6--iso-20022-crosswalk-matrix)
+  - [Module 7 — Architecture Rule Validator](#module-7--architecture-rule-validator)
+  - [Module 8 — AI Architecture Advisor](#module-8--ai-architecture-advisor)
+  - [Module 9 — Target Artifact Exporter](#module-9--target-artifact-exporter)
+- [BIAN 14.0 Service Domains Covered](#-bian-140-service-domains-covered)
+- [Mapping Algorithm](#-mapping-algorithm-multi-signal-engine)
+- [ISO 20022 Coverage](#-iso-20022-message-coverage)
+- [Architecture Validation Rules](#-architecture-validation-rules)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Usage Guide](#-usage-guide)
+- [Target Backend Architecture](#-target-backend-architecture-java-25--spring-boot-4)
+- [Roadmap](#-roadmap)
+- [Contributing](#-contributing)
+- [References & Standards](#-references--standards)
+
+---
+
+## 🏛️ What is BIAN Nexus?
+
+**BIAN Nexus** is not just another API mapper — it is a **large-scale enterprise banking architecture and API intelligence platform**. It takes a bank's existing APIs, services, databases, business capabilities, and requirements, then maps them against the **Banking Industry Architecture Network (BIAN) Service Domain standard (v14.0, December 2025)**, identifies architectural gaps, and generates a complete target architecture with working code artifacts.
+
+> **BIAN** (Banking Industry Architecture Network) is a not-for-profit association providing a semantic banking services landscape framework. BIAN 14.0 (December 2025) emphasises rationalized Service Domains, stronger ISO 20022 integration, and interoperability across REST APIs, AsyncAPI messaging, and modular microservice systems.
+
+### Why Nexus Exists
+
+Traditional banking landscape tools answer:
+```
+Internal API  →  BIAN API
+```
+
+**Nexus answers the full relationship graph:**
+```
+Which API endpoint?
+      ↓
+Which business capability?
+      ↓
+Which BIAN Service Domain (v14.0)?
+      ↓
+Which Service Operation & Action Type?
+      ↓
+Which Business Object / Control Record?
+      ↓
+Which ISO 20022 message?
+      ↓
+Which Kafka event topic?
+      ↓
+Which microservice / database / dependency?
+      ↓
+Which architectural compliance rules are violated?
+```
+
+---
+
