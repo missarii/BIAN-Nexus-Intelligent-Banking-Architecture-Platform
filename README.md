@@ -119,3 +119,80 @@ Which architectural compliance rules are violated?
 
 ---
 
+## 🚨 The Problem It Solves
+
+Imagine a large bank operating at scale:
+
+| Asset | Count |
+|---|---|
+| Internal REST APIs | 4,500+ |
+| Microservices | 800+ |
+| Databases | 120 |
+| Kafka Topics | 300 |
+| Legacy Systems | 15 |
+| Core Banking Systems | 7 |
+
+Nobody has a complete picture of how these assets map to banking business capabilities, BIAN domains, ISO 20022 messages, or how they relate to each other in terms of dependency chains, data ownership, and event flows.
+
+**BIAN Nexus creates that relationship graph.**
+
+---
+
+## 🏗️ Platform Architecture
+
+```
+                           ┌───────────────────────────────┐
+                           │     React 19 + TypeScript      │
+                           │   Architecture Intelligence    │
+                           │          Workspace             │
+                           └──────────────┬────────────────┘
+                                          │
+                ┌─────────────────────────┼──────────────────────────┐
+                ▼                         ▼                          ▼
+       BIAN 14.0 Knowledge        API Importer &           Architecture Graph
+       Repository Explorer         BIAN Mapper             (React Flow v12)
+                ▼                         ▼                          ▼
+       ┌────────────────┐      ┌───────────────────┐      ┌──────────────────┐
+       │  8 BIAN Service│      │ Multi-Signal NLP   │      │ Node/Edge Graph   │
+       │  Domains       │      │ Mapping Engine     │      │ Topology Browser  │
+       │  Dec 2025      │      │ Confidence Scoring │      │                  │
+       └────────────────┘      └───────────────────┘      └──────────────────┘
+                                          │
+              ┌───────────────────────────┼───────────────────────────┐
+              ▼                           ▼                           ▼
+       Kafka Event Bus          Capability Gap              ISO 20022 Crosswalk
+       Topology View             Analyzer                    Matrix
+              ▼                           ▼                           ▼
+       Architecture               AI Architecture              Artifact
+       Rule Validator              Advisor (RAG)               Exporter
+```
+
+---
+
+## 🧩 Core Modules
+
+### Module 1 — BIAN 14.0 Knowledge Repository
+
+A fully searchable, inspectable reference of the **BIAN 14.0 December 2025** Service Landscape.
+
+**What it stores:**
+
+| Artifact | Description |
+|---|---|
+| Service Domains | Top-level banking capability containers |
+| Service Operations | Actionable operations (Initiate, Execute, Retrieve, Update, Control, Evaluate, Authorize) |
+| Control Records | Central managed entity for each domain |
+| Behavior Qualifiers | Sub-operation context qualifiers |
+| Business Objects | Core data entities owned by each domain |
+| Functional Patterns | Fulfill, Process, Authorize, Register, Evaluate, Agree |
+| ISO 20022 Links | Direct crosswalk to ISO pain/pacs/camt messages |
+| Domain Relationships | Inter-domain dependency graph |
+
+**Features:**
+- Free-text search across domain name, code, and business capability
+- Filter by Asset Type (Customer Relationship, Payment & Clearing, Loans & Deposits, Treasury & Risk)
+- Full inspector panel with all operations, behavior qualifiers, business objects, and ISO links
+- Color-coded Functional Patterns
+
+---
+
