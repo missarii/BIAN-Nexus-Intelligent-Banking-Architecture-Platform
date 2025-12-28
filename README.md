@@ -322,3 +322,95 @@ Internal API
 
 ---
 
+### Module 4 — Kafka Event Bus Topology
+
+A dedicated **AsyncAPI-aware** Kafka event architecture browser that maps event topics to BIAN Service Domain producers and downstream consumer microservices.
+
+**For each Kafka topic, Nexus shows:**
+
+| Field | Description |
+|---|---|
+| Topic Name | Kafka topic identifier |
+| BIAN Domain | Owning BIAN Service Domain |
+| Producer Service | Originating microservice |
+| Consumer Services | All downstream subscribers |
+| Schema Type | Avro / JSON Schema / Protobuf |
+| Partition Count | Topic partition configuration |
+| TLS Encryption | Wire encryption status |
+| PII Flag | Whether topic carries customer PII |
+
+**Pre-configured Kafka topics in the demo:**
+
+| Topic | Producer | Schema | PII | Encrypted |
+|---|---|---|---|---|
+| `payment.order.initiated.v1` | payment-service | Avro | ✅ | ✅ |
+| `account.ledger.posted.v1` | account-service | Avro | ❌ | ✅ |
+| `customer.profile.updated.raw` | customer-service | JSON Schema | ✅ | ❌ ⚠️ |
+
+> ⚠️ The `customer.profile.updated.raw` topic intentionally demonstrates a **PII-on-unencrypted-Kafka violation** to trigger the Architecture Rule Validator (`ARCH-SEC-01`).
+
+---
+
+### Module 5 — Capability Gap Analyzer
+
+Nexus computes a **BIAN Service Domain coverage matrix** from your mapped APIs and generates risk-rated gap findings for every unmapped or partially-covered domain.
+
+**Coverage classification:**
+
+| Status | Meaning |
+|---|---|
+| `MAPPED` | ≥ 2 API endpoints successfully mapped |
+| `PARTIAL` | 1 API endpoint mapped; remaining operations uncovered |
+| `UNMAPPED` | No internal API covers this BIAN domain |
+
+**Risk levels:**
+
+| Risk | Trigger |
+|---|---|
+| `HIGH` | Domain is unmapped AND is Financial Crime / Compliance critical |
+| `MEDIUM` | Domain is partially mapped |
+| `LOW` | Domain mapped but missing operations |
+| `NONE` | Domain fully covered with verified mappings |
+
+**Example Gap Report:**
+
+```
+BIAN Coverage Analysis (BIAN 14.0 · Dec 2025)
+─────────────────────────────────────────────
+Verified Mapped:     2  domains  ████████░░░░░░  25%
+Partially Mapped:    2  domains  ████░░░░░░░░░░  25%
+Unmapped Gaps:       4  domains  ████████░░░░░░  50%
+
+CRITICAL GAPS:
+  ✗ Fraud Evaluation (FM-04)        — HIGH RISK
+  ✗ Regulatory Reporting (RR-06)    — HIGH RISK
+  ✗ Customer Agreement (CA-07)      — MEDIUM RISK
+  ✗ Credit Facility (CF-08)         — MEDIUM RISK
+```
+
+---
+
+### Module 6 — ISO 20022 Crosswalk Matrix
+
+Nexus provides an explicit **ISO 20022 → BIAN Service Operation crosswalk** that maps international banking message standards directly to BIAN domain operations and their key XML XPath fields.
+
+**Covered ISO 20022 messages:**
+
+| Message ID | Name | BIAN Domain | BIAN Operation |
+|---|---|---|---|
+| `pain.001.001.11` | Customer Credit Transfer Initiation | Payment Order | Initiate Payment Order |
+| `pacs.008.001.10` | FI to FI Customer Credit Transfer | Financial Gateway | Transmit Outbound Clearing Message |
+| `pacs.002.001.12` | Payment Status Report | Payment Order | Retrieve Payment Order Status |
+| `camt.053.001.10` | Bank to Customer Account Statement | Current Account | Execute Account Postings |
+| `camt.052.001.10` | Bank to Customer Account Report | Current Account | Retrieve Account Balance |
+
+**ISO Business Areas covered:**
+- `pain` — Payments Initiation
+- `pacs` — Payments Clearing & Settlement
+- `camt` — Cash Management
+- `auth` — Authorities & Reporting
+
+> BIAN 14.0 (December 2025) significantly expanded ISO 20022 interoperability links. The crosswalk in Nexus directly reflects those new standardization bridges.
+
+---
+
