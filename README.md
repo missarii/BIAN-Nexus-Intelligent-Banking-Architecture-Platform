@@ -196,3 +196,129 @@ A fully searchable, inspectable reference of the **BIAN 14.0 December 2025** Ser
 
 ---
 
+### Module 2 — API Importer & Multi-Signal Mapper
+
+The intelligent heart of BIAN Nexus. Accepts API definitions from multiple formats and maps them to BIAN Service Domains using a transparent multi-signal scoring engine.
+
+**Accepted import formats:**
+- OpenAPI 3.x (JSON/YAML)
+- Swagger 2.0
+- Postman Collection
+- AsyncAPI
+- Raw JSON endpoint snippets
+- CSV endpoint lists
+
+**Mapping Signal Pipeline:**
+
+```
+                    API Endpoint
+                         │
+       ┌─────────────────┼──────────────────┐
+       ▼                 ▼                  ▼
+    Endpoint          Description        Schema
+    Path Analysis     Keyword Match      Field Match
+       │                 │                  │
+       └─────────────────┼──────────────────┘
+                         ▼
+               NLP Semantic Analysis
+                         │
+                         ▼
+              Business Object Correlation
+                         │
+                         ▼
+            HTTP Method → Action Type Alignment
+            (POST → Initiate/Execute)
+            (GET  → Retrieve/Evaluate)
+            (PUT  → Update)
+            (DEL  → Control)
+                         │
+                         ▼
+             ISO 20022 Terminology Signal
+                         │
+                         ▼
+              Tag & Service Name Context
+                         │
+                         ▼
+              Transparent Match Score (0–100%)
+                         │
+                         ▼
+              Explainable Evidence Reasons
+                         │
+                         ▼
+                Final BIAN Mapping + Warnings
+```
+
+**Example mapping output:**
+
+```json
+{
+  "apiPath": "/api/v1/payments/instant-transfer",
+  "apiMethod": "POST",
+  "targetBianDomainName": "Payment Order",
+  "targetOperationName": "Initiate Payment Order",
+  "confidenceScore": 87,
+  "evidence": {
+    "terminologyMatch": true,
+    "schemaMatch": true,
+    "behaviorMatch": true,
+    "businessObjectMatch": true,
+    "matchedKeywords": ["payment", "payment order", "payment instruction"],
+    "reasons": [
+      "Domain terminology 'Payment Order' matched endpoint path/summary",
+      "Payload entity matches BIAN Business Object 'Payment Instruction'",
+      "HTTP Method POST aligns with BIAN Action Type 'Initiate' (Initiate Payment Order)"
+    ]
+  },
+  "warnings": [],
+  "status": "VERIFIED",
+  "iso20022Message": "pain.001.001.11 (Customer Credit Transfer)"
+}
+```
+
+> ⚠️ The confidence score is **BIAN Nexus's own transparent matching metric** — not an official BIAN score. It exists to help architects understand and calibrate mappings, not to replace human expert review.
+
+---
+
+### Module 3 — Multi-Dimensional Architecture Graph
+
+An interactive **React Flow** powered graph that goes beyond simple API-to-BIAN mapping by building a full **enterprise architecture relationship mesh**.
+
+**Relationship dimensions visualized:**
+
+```
+Internal API
+     │
+     ├── BIAN Service Domain (v14.0)
+     │         └── Service Operation
+     │
+     ├── Microservice
+     │         └── Database / Schema
+     │
+     ├── Kafka Topic (Producer)
+     │         └── Consumer Microservices
+     │
+     ├── ISO 20022 Message
+     │
+     ├── Legacy System Integration
+     │
+     └── Security Policy (OAuth2 / mTLS / API Key)
+```
+
+**Graph views available:**
+- **API → BIAN Domain** — primary mapping topology
+- **Service → Service** — synchronous REST dependency chain
+- **BIAN Domain → Kafka** — event-driven architecture links
+- **Domain Isolation** — per-BIAN domain cluster view
+
+**Graph node types:**
+
+| Node Type | Color | Content |
+|---|---|---|
+| API Endpoint | Indigo | Method, path, service name |
+| BIAN Service Domain | Cyan | Domain code, name, pattern |
+| Kafka Topic | Amber | Topic name, schema type, partitions |
+| Database | Emerald | Technology, owner domain |
+| Legacy System | Rose | System name, integration type |
+
+---
+
