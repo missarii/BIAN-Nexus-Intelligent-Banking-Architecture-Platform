@@ -625,3 +625,73 @@ Mandates:
 
 ---
 
+## 🛡️ Architecture Validation Rules
+
+```
+BIAN Alignment Rules:
+  ARCH-BIAN-01 [CRITICAL]  — Every API must have a verified BIAN domain mapping
+
+Security Rules:
+  ARCH-SEC-01  [CRITICAL]  — PII Kafka topics must enforce TLS encryption
+  ARCH-SEC-02  [WARNING]   — APIs with securityPolicy "None" violate Zero Trust
+
+Data Ownership Rules:
+  ARCH-DATA-01 [CRITICAL]  — No direct cross-domain database access
+
+Dependency Rules:
+  ARCH-DEP-01  [WARNING]   — Synchronous REST chains > 2 hops must go async
+```
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+| Component | Technology | Version |
+|---|---|---|
+| Framework | React | 19.x |
+| Language | TypeScript | 5.7 |
+| Build Tool | Vite | 6.x |
+| Styling | Vanilla CSS + Tailwind CSS v4 | 4.x |
+| Graph Visualization | @xyflow/react (React Flow) | 12.x |
+| Icons | Lucide React | 0.475+ |
+| Typography | Plus Jakarta Sans, JetBrains Mono | Google Fonts |
+
+### Design System
+
+| Feature | Implementation |
+|---|---|
+| Theme | Dark glassmorphism (`rgba` layers + backdrop-filter) |
+| Color System | HSL-tuned cyan / indigo / emerald / amber / rose palette |
+| Background | Animated radial mesh gradient (CSS-only) |
+| Cards | Gradient border cards with `::before` mask |
+| Animations | `fadeInUp`, `pulse-ring`, `shimmer` keyframes |
+| Buttons | Gradient primary with hover lift + shadow bloom |
+| Scrollbars | Custom thin cyan scrollbars |
+
+### Target Backend Stack (Planned — Java 25 / Spring Boot 4)
+
+| Layer | Technology |
+|---|---|
+| Language | Java 25 |
+| Framework | Spring Boot 4 |
+| API | REST + OpenAPI 3.0 (Swagger UI) |
+| Async | AsyncAPI + Apache Kafka + Schema Registry |
+| Security | Spring Security + OAuth2 / OIDC + Keycloak + mTLS |
+| Database | PostgreSQL 17 + pgvector (vector search) |
+| ORM | Hibernate 7 / Jakarta JPA |
+| Caching | Redis 8 |
+| Search | OpenSearch |
+| Mapping | MapStruct |
+| Boilerplate | Lombok |
+| AI/RAG | Spring AI + LLM (OpenAI / local) |
+| Messaging | Apache Kafka 4 + Avro + Confluent Schema Registry |
+| Observability | OpenTelemetry + Prometheus + Grafana + Loki + Tempo |
+| Containers | Docker + Kubernetes + Helm |
+| IaC | Terraform |
+| CI/CD | GitHub Actions |
+| Testing | JUnit 5 + Mockito + Testcontainers + WireMock + ArchUnit |
+
+---
+
