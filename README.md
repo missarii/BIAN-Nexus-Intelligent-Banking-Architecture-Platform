@@ -414,3 +414,131 @@ Nexus provides an explicit **ISO 20022 → BIAN Service Operation crosswalk** th
 
 ---
 
+### Module 7 — Architecture Rule Validator
+
+A **static compliance engine** that evaluates your loaded API catalog, Kafka topics, and mapping results against a set of enterprise architecture policy rules.
+
+**Rule catalog:**
+
+| Rule Code | Severity | Category | Description |
+|---|---|---|---|
+| `ARCH-BIAN-01` | 🔴 CRITICAL | BIAN Alignment | Every business API must be mapped to a BIAN Service Domain |
+| `ARCH-SEC-01` | 🔴 CRITICAL | Security | Kafka topics with PII must enforce TLS wire encryption |
+| `ARCH-DATA-01` | 🔴 CRITICAL | Data Ownership | Microservices must not directly access databases owned by another domain |
+| `ARCH-DEP-01` | 🟡 WARNING | Dependency | Synchronous REST chains exceeding 2 hops must convert to async events |
+| `ARCH-SEC-02` | 🟡 WARNING | Security | APIs with security policy `None` violate Zero Trust requirements |
+
+**Example violation findings detected in demo data:**
+
+```
+✗ ARCH-DATA-01 [CRITICAL]
+  Legacy account-posting-service performs raw database writes
+  bypassing the Current Account domain API boundary.
+  
+  Remediation: Refactor direct DB writes to emit BIAN
+  AccountPostingExecuted domain events over Kafka.
+
+⚠ ARCH-SEC-01 [CRITICAL]
+  Kafka topic "customer.profile.updated.raw" carries
+  unencrypted PII customer payload.
+  
+  Remediation: Enable Kafka SSL/TLS wire encryption and
+  configure field-level payload hashing.
+
+⚠ ARCH-DEP-01 [WARNING]
+  Synchronous chain payment-service → risk-fraud-service
+  → swift-gateway exceeds 2 REST hops.
+  
+  Remediation: Convert fraud evaluation to async Kafka stream
+  consumer on payment.order.initiated.v1.
+```
+
+---
+
+### Module 8 — AI Architecture Advisor
+
+A natural language **RAG (Retrieval Augmented Generation)** powered advisor that generates complete target architecture blueprints from a banking requirement description.
+
+**How it works:**
+
+```
+User Input
+  "We need a real-time international payment platform."
+                    │
+                    ▼
+          AI Gateway / RAG Engine
+                    │
+          Retrieves BIAN 14.0 Knowledge:
+          - Service Domain candidates
+          - Service Operations required
+          - Business Objects needed
+          - ISO 20022 message linkage
+          - Kafka event topology
+          - Security controls
+                    │
+                    ▼
+          Structured JSON Output (not prose)
+                    │
+                    ▼
+          Platform validates & renders:
+          - Required BIAN Domains
+          - Target API endpoints
+          - Kafka event topics
+          - ISO 20022 messages
+          - Security blueprint
+          - Step-by-step roadmap
+```
+
+**Example blueprint generated:**
+
+```
+Requirement: "Real-time international instant payments"
+
+Required BIAN 14.0 Domains:
+  • Payment Order (PO-01)
+  • Current Account (CA-02)
+  • Fraud Evaluation (FM-04)
+  • Financial Gateway (FG-05)
+
+Target APIs:
+  POST /api/v1/payments/international-instant → Payment Order
+  GET  /api/v1/accounts/{id}/balance         → Current Account
+  POST /api/v1/fraud/screen                  → Fraud Evaluation
+  POST /api/v1/clearing/swift/pacs008        → Financial Gateway
+
+Kafka Event Topics:
+  payment.order.initiated.v1   (Avro, Encrypted)
+  fraud.assessment.completed.v1 (Avro, Encrypted)
+  swift.clearing.dispatched.v1  (Avro, Encrypted)
+
+ISO 20022:
+  pain.001.001.11 → pacs.008.001.10 → camt.054.001.10
+
+Implementation Steps:
+  1. Deploy Payment Order microservice with idempotent POST.
+  2. Publish payment.order.initiated.v1 event on submission.
+  3. Fraud service subscribes async for ML risk evaluation.
+  4. On approved score, dispatch pacs.008 over Financial Gateway.
+```
+
+> ⚠️ All AI-generated output is treated as **draft scaffolding requiring human architect review**. The platform explicitly labels artifacts as drafts and does not auto-deploy.
+
+---
+
+### Module 9 — Target Artifact Exporter
+
+Generates downloadable, production-ready draft artifacts from the live mapping session.
+
+**Artifact types:**
+
+| Format | Description |
+|---|---|
+| **OpenAPI 3.0 JSON** | Full API specification with all mapped endpoints |
+| **Mermaid Architecture Diagram** | Graph topology diagram (API → BIAN → Kafka) |
+| **Spring Boot 4 / Java 25 Controller** | `@RestController` skeleton for each BIAN domain |
+| **AsyncAPI Spec** *(roadmap)* | Kafka topic schema definitions |
+| **Terraform** *(roadmap)* | Infrastructure-as-Code scaffolding |
+| **ADR** *(roadmap)* | Architecture Decision Records |
+
+---
+
