@@ -542,3 +542,86 @@ Generates downloadable, production-ready draft artifacts from the live mapping s
 
 ---
 
+## 📚 BIAN 14.0 Service Domains Covered
+
+| Code | Domain Name | Asset Type | Functional Pattern | Operations |
+|---|---|---|---|---|
+| `PO-01` | Payment Order | Payment & Clearing | Process | 4 |
+| `CA-02` | Current Account | Loans & Deposits | Fulfill | 4 |
+| `CP-03` | Customer Profile | Customer Relationship | Register | 3 |
+| `FM-04` | Fraud Evaluation | Treasury & Risk | Evaluate | 2 |
+| `FG-05` | Financial Gateway | Payment & Clearing | Process | 2 |
+| `RR-06` | Regulatory Reporting | Treasury & Risk | Register | 1 |
+| `CA-07` | Customer Agreement | Customer Relationship | Agree | 1 |
+| `CF-08` | Credit Facility | Loans & Deposits | Authorize | 1 |
+
+**BIAN Functional Patterns supported:**
+
+| Pattern | Description |
+|---|---|
+| `Fulfill` | Ongoing provision of a capability (e.g., account maintenance) |
+| `Process` | Step-by-step execution of a procedure (e.g., payment processing) |
+| `Authorize` | Decision-based authorization (e.g., credit drawdown) |
+| `Register` | Maintain a record of events or entities (e.g., customer master) |
+| `Evaluate` | Assessment or analysis activity (e.g., fraud scoring) |
+| `Agree` | Negotiation and agreement process (e.g., customer contracts) |
+
+---
+
+## 🔢 Mapping Algorithm: Multi-Signal Engine
+
+The mapping engine combines **four independent scoring signals** to produce a transparent, explainable confidence metric:
+
+```
+Signal 1 — Terminology Match (up to 35 pts)
+  Checks endpoint path, summary, tags, and service name
+  against BIAN domain name, code, and related keywords.
+
+Signal 2 — Business Object Correlation (up to 25 pts)
+  Correlates request/response schema field names against
+  BIAN Business Objects owned by each domain.
+
+Signal 3 — HTTP Method → Action Type Alignment (up to 20 pts)
+  POST  → Initiate / Execute
+  GET   → Retrieve / Evaluate
+  PUT   → Update
+  DELETE → Control
+
+Signal 4 — Tag & Capability Context (up to 20 pts)
+  Matches API tags against BIAN Business Capability strings.
+```
+
+**Final score interpretation:**
+
+| Score | Status | Meaning |
+|---|---|---|
+| 80–100% | `VERIFIED` | High confidence. Architect review recommended before production. |
+| 60–79% | `CANDIDATE` | Moderate confidence. Domain plausible but verify manually. |
+| 45–59% | `NEEDS_REVIEW` | Low confidence. May be cross-domain or missing metadata. |
+| 0–44% | `UNMAPPED` | No reliable BIAN domain match found. |
+
+> The score is a **transparent platform-generated heuristic**, not an official BIAN certification metric.
+
+---
+
+## 📡 ISO 20022 Message Coverage
+
+```
+Payments Rail:
+  Customer     →  pain.001.001.11  →  Payment Order         (Initiate)
+  FI-to-FI     →  pacs.008.001.10  →  Financial Gateway      (Execute)
+  Status       →  pacs.002.001.12  →  Payment Order         (Retrieve Status)
+
+Cash Management:
+  Account Stmt →  camt.053.001.10  →  Current Account        (Execute Postings)
+  Account Rpt  →  camt.052.001.10  →  Current Account        (Retrieve Balance)
+
+Compliance:
+  Transactions →  auth.016.001.02  →  Regulatory Reporting   (Generate AML)
+
+Mandates:
+  Mandate Init →  pain.009.001.07  →  Customer Agreement     (Retrieve)
+```
+
+---
+
