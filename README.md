@@ -695,3 +695,90 @@ Dependency Rules:
 
 ---
 
+## 📁 Project Structure
+
+```
+BIAN Nexus — Intelligent Banking Architecture Platform/
+│
+├── index.html                        # App shell + Google Fonts
+├── package.json                      # npm dependencies
+├── vite.config.ts                    # Vite + Tailwind CSS v4 config
+├── tsconfig.json                     # TypeScript strict mode config
+│
+└── src/
+    ├── main.tsx                      # React entrypoint
+    ├── App.tsx                       # Root shell: tab router + state
+    ├── index.css                     # Global design system (glassmorphism)
+    │
+    ├── types/
+    │   └── bian.ts                   # All TypeScript interfaces & domain types
+    │
+    ├── data/
+    │   └── bian14Data.ts             # BIAN 14.0 domains, APIs, Kafka, ISO, rules
+    │
+    ├── services/
+    │   ├── mapperEngine.ts           # Multi-signal NLP mapping algorithm
+    │   ├── gapAnalyzer.ts            # Coverage matrix & gap detection
+    │   ├── architectureValidator.ts  # Compliance rules execution engine
+    │   └── artifactGenerator.ts     # OpenAPI / Mermaid / Java code generation
+    │
+    └── components/
+        ├── Navbar.tsx                # Sticky header + metric pills + tabs
+        ├── BianKnowledgeRepo.tsx     # Module 1: BIAN domain browser
+        ├── ApiImporterMapper.tsx     # Module 2: API import & mapping UI
+        ├── ArchitectureGraphView.tsx # Module 3: React Flow topology graph
+        ├── EventTopologyView.tsx     # Module 4: Kafka event bus browser
+        ├── GapAnalyzerView.tsx       # Module 5: Coverage gap matrix
+        ├── Iso20022MapperView.tsx    # Module 6: ISO 20022 crosswalk table
+        ├── ArchitectureValidatorView.tsx # Module 7: Rule compliance findings
+        ├── AiAdvisorModal.tsx        # Module 8: AI blueprint advisor modal
+        └── ArtifactGeneratorView.tsx # Module 9: Code & spec exporter
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js** 18+ (tested with Node 25.6.0)
+- **npm** 8+ (tested with npm 11.8.0)
+- Modern browser (Chrome, Firefox, Edge — requires ES2022 + CSS backdrop-filter)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/your-org/bian-nexus.git
+cd "bian-nexus"
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+The platform will be available at **http://localhost:3000**
+
+### Production Build
+
+```bash
+# Compile TypeScript + bundle with Vite
+npm run build
+
+# Preview production bundle locally
+npm run preview
+```
+
+### Build output
+
+```
+dist/
+├── index.html                  ~0.93 kB
+├── assets/index-*.css          ~75 kB (gzip: ~13 kB)
+└── assets/index-*.js           ~504 kB (gzip: ~154 kB)
+```
+
+---
+
