@@ -782,3 +782,156 @@ dist/
 
 ---
 
+## 📋 Usage Guide
+
+### 1. Explore the BIAN 14.0 Knowledge Repository
+
+Navigate to the **BIAN Repository** tab.
+
+- Use the search box to find domains by name, code, or business capability.
+- Filter by Asset Type (Customer Relationship, Payment & Clearing, etc.).
+- Click any domain card to inspect its Service Operations, Control Record, Business Objects, and ISO 20022 crosswalk links.
+
+### 2. Import and Map Your APIs
+
+Navigate to the **API Mapper** tab.
+
+- Pre-loaded with 6 sample banking APIs (payment, account, customer, fraud, clearing, legacy).
+- Click **"Import API"** and paste a JSON endpoint snippet to add your own endpoint:
+
+```json
+{
+  "serviceName": "card-service",
+  "path": "/api/v1/cards/capture",
+  "method": "POST",
+  "summary": "Process POS card authorization and capture",
+  "description": "Fulfills credit card merchant payment capture and settlement",
+  "tags": ["Cards", "Payments"],
+  "securityPolicy": "OAuth2"
+}
+```
+
+- Click **"Run Mapper Engine"** to re-execute all mappings.
+- Select any API from the catalog to see the full evidence breakdown, confidence score, ISO 20022 link, and warnings.
+- Use the **Override** dropdown to manually assign a different BIAN domain.
+
+### 3. Explore the Architecture Graph
+
+Navigate to the **Arch Graph** tab.
+
+- Pan and zoom the interactive React Flow graph.
+- Blue (indigo) nodes = internal API endpoints
+- Cyan nodes = BIAN Service Domains
+- Amber nodes = Kafka event topics
+- Animated edges show mapping confidence percentages.
+
+### 4. Inspect Kafka Event Bus
+
+Navigate to the **Kafka Events** tab.
+
+- View all Kafka topics, their producers, consumer services, schema types, and encryption status.
+- Topics with PII + no encryption are flagged in red.
+
+### 5. Run Gap Analysis
+
+Navigate to the **Gap Analysis** tab.
+
+- View a coverage matrix of all BIAN 14.0 domains with coverage status, risk level, and recommended action.
+- The animated progress bar shows overall API-to-BIAN coverage percentage.
+
+### 6. Check ISO 20022 Crosswalk
+
+Navigate to the **ISO 20022** tab.
+
+- Browse the crosswalk table mapping ISO 20022 messages to BIAN Service Operations.
+- View the key XML XPath fields associated with each message.
+
+### 7. Run Architecture Validator
+
+Navigate to the **Validator** tab.
+
+- View all compliance violations found in the current API catalog and Kafka topic set.
+- Each finding includes a remediation recommendation.
+- Issue counts are shown live in the Navbar metric bar.
+
+### 8. Generate Target Architecture (AI Advisor)
+
+Click the **"AI Advisor"** button in the top navigation.
+
+- Enter a natural language banking requirement.
+- Click **"Generate Target Architecture Blueprint"**.
+- Review the synthesized blueprint: BIAN domains, target APIs, Kafka topics, ISO 20022 messages, and implementation roadmap.
+
+### 9. Export Artifacts
+
+Navigate to the **Exporter** tab.
+
+- Select format: OpenAPI 3.0 JSON, Mermaid Diagram, or Spring Boot 4 Controller.
+- Click **"Copy Artifact"** to copy to clipboard.
+- Review and adapt the generated draft code.
+
+---
+
+## ☕ Target Backend Architecture (Java 25 / Spring Boot 4)
+
+The platform is designed as the **frontend workspace** for a full Java microservices backend. The planned backend follows this architecture:
+
+```
+                    API Gateway (Spring Cloud Gateway)
+                              │
+         ┌────────────────────┼───────────────────────┐
+         ▼                    ▼                       ▼
+  Identity Service      API Catalog Service    Project Service
+  (Keycloak / OIDC)     (OpenAPI import)       (CQRS + Saga)
+         │                    │                       │
+         └────────────────────┼───────────────────────┘
+                              │
+              ┌───────────────┼───────────────┐
+              ▼               ▼               ▼
+       BIAN Service     Mapping Service  Architecture Service
+       (Domain KB)      (NLP Engine)     (Graph DB / Neo4j)
+              │               │               │
+              └───────────────┼───────────────┘
+                              ▼
+                       Analysis Service
+                              │
+                 ┌────────────┴──────────────┐
+                 ▼                           ▼
+           Search Engine               AI Service
+           (OpenSearch)                (Spring AI + RAG)
+                 │                           │
+                 ▼                           ▼
+           PostgreSQL                 LLM + pgvector
+                 │
+        ┌────────┴──────────┐
+        ▼                   ▼
+      Redis               Kafka
+```
+
+**Planned microservices:**
+
+| Service | Responsibility |
+|---|---|
+| `nexus-api-gateway` | Spring Cloud Gateway + rate limiting + JWT validation |
+| `nexus-identity-service` | Keycloak integration + RBAC + user management |
+| `nexus-project-service` | Architecture project workspace + CQRS + Saga |
+| `nexus-bian-service` | BIAN 14.0 knowledge base + domain search |
+| `nexus-api-catalog-service` | OpenAPI import, parsing, normalization |
+| `nexus-mapping-service` | NLP mapping engine + confidence scoring |
+| `nexus-architecture-service` | Graph topology + relationship management |
+| `nexus-event-service` | Kafka AsyncAPI catalog + event dependency map |
+| `nexus-analysis-service` | Gap analysis + dependency analysis + validation |
+| `nexus-ai-service` | Spring AI + RAG engine + LLM orchestration |
+
+**RBAC Roles:**
+
+| Role | Permissions |
+|---|---|
+| `ADMIN` | Full platform administration |
+| `ARCHITECT` | Create/edit architecture projects, run mappings |
+| `ANALYST` | Run analysis, view all results |
+| `DEVELOPER` | View API specs and generated artifacts |
+| `VIEWER` | Read-only access to all resources |
+
+---
+
