@@ -935,3 +935,133 @@ The platform is designed as the **frontend workspace** for a full Java microserv
 
 ---
 
+## 🗺️ Roadmap
+
+### Phase 1 — BIAN Repository (✅ Complete in UI)
+- [x] BIAN 14.0 December 2025 domain knowledge base
+- [x] Service Operations, Control Records, Business Objects
+- [x] ISO 20022 crosswalk matrix
+- [x] Domain search and filtering
+
+### Phase 2 — API Mapper (✅ Complete in UI)
+- [x] OpenAPI JSON import
+- [x] Multi-signal NLP mapping engine
+- [x] Transparent confidence scoring with evidence
+- [x] Manual domain override
+- [x] ISO 20022 signal integration
+
+### Phase 3 — Architecture Graph (✅ Complete in UI)
+- [x] React Flow interactive topology
+- [x] API → BIAN → Kafka relationship mesh
+- [x] Animated dependency edges
+
+### Phase 4 — Event Architecture (✅ Complete in UI)
+- [x] Kafka topic browser with AsyncAPI metadata
+- [x] Producer/consumer topology
+- [x] PII + encryption status detection
+
+### Phase 5 — Gap Analysis & Validation (✅ Complete in UI)
+- [x] BIAN coverage matrix with risk rating
+- [x] Architecture compliance rule engine
+- [x] Remediation recommendations
+
+### Phase 6 — AI Architecture Advisor (✅ Complete in UI prototype)
+- [x] Natural language blueprint generation
+- [x] Structured JSON output (not prose)
+- [x] BIAN domain retrieval with ISO 20022 links
+- [ ] Live LLM integration (Spring AI / OpenAI)
+- [ ] pgvector semantic search over BIAN knowledge base
+
+### Phase 7 — Backend Microservices (🔲 Planned)
+- [ ] Java 25 + Spring Boot 4 microservices
+- [ ] PostgreSQL + pgvector + Redis + OpenSearch
+- [ ] Apache Kafka 4 + Avro + Confluent Schema Registry
+- [ ] Spring Security + Keycloak RBAC
+- [ ] OpenTelemetry + Prometheus + Grafana
+- [ ] Kubernetes + Helm + Terraform
+- [ ] GitHub Actions CI/CD pipeline
+
+### Phase 8 — Enterprise Features (🔲 Planned)
+- [ ] AsyncAPI full export
+- [ ] Architecture Decision Records (ADR) generation
+- [ ] PlantUML + C4 Model diagrams
+- [ ] Terraform IaC scaffolding
+- [ ] Git repository API auto-discovery
+- [ ] API versioning & lifecycle management
+- [ ] Architecture policy custom rule engine
+- [ ] Multi-tenant workspace support
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+```bash
+# 1. Fork the repository
+# 2. Create a feature branch
+git checkout -b feature/add-bian-domain-xyz
+
+# 3. Make your changes
+# 4. Ensure TypeScript builds cleanly
+npm run build
+
+# 5. Submit a Pull Request
+```
+
+**Good first contributions:**
+- Add more BIAN 14.0 Service Domains to `src/data/bian14Data.ts`
+- Expand the ISO 20022 crosswalk matrix
+- Add new architecture validation rules
+- Improve the mapping algorithm signal logic in `src/services/mapperEngine.ts`
+
+---
+
+## 📎 References & Standards
+
+| Resource | Link |
+|---|---|
+| BIAN Official Website | https://bian.org |
+| BIAN Service Landscape 14.0 | https://bian.org/deliverables/service-landscape |
+| BIAN Semantic API Practitioner Guide v8.1 | https://bian.org/semantic-apis |
+| BIAN API Align Portal | https://bian.org/bian-portal |
+| ISO 20022 Standard | https://www.iso20022.org |
+| ISO 20022 Message Catalogue | https://www.iso20022.org/iso-20022-message-definitions |
+| React Flow | https://reactflow.dev |
+| Spring AI | https://spring.io/projects/spring-ai |
+| Apache Kafka | https://kafka.apache.org |
+| AsyncAPI | https://www.asyncapi.com |
+
+---
+
+## 📄 License
+
+```
+MIT License
+
+Copyright (c) 2025 BIAN Nexus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+```
+
+---
+
+<div align="center">
+
+**BIAN Nexus** · BIAN 14.0 December 2025 Specification · Built with React 19 + TypeScript + Vite
+
+*Intelligent Enterprise Banking Architecture & API Modernization Platform*
+
+</div>
